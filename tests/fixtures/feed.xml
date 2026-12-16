@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Test</title>
+<item><title>Primul &amp;amp; cel mai nou</title><link>https://Exemplu.ro/a?utm_source=rss&amp;id=7#top</link>
+<pubDate>Wed, 16 Dec 2026 22:00:00 +0200</pubDate><description>&lt;p&gt;Un &lt;b&gt;rezumat&lt;/b&gt;&lt;/p&gt;</description></item>
+<item><title>Prea vechi</title><link>https://exemplu.ro/b</link><pubDate>Mon, 01 Jun 2026 10:00:00 +0000</pubDate></item>
+<item><title></title><link>https://exemplu.ro/c</link></item>
+</channel></rss>
