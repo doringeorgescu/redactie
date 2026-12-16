@@ -1,0 +1,36 @@
+name: redactia-zilnica
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # UTC: 06:30 iarna, 07:30 vara, ora României
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Două rulări simultane și-ar șterge reciproc poveștile.
+concurrency:
+  group: redactia
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: .
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      EMBEDDING_MODEL: ${{ vars.EMBEDDING_MODEL }}
+      MAX_STORIES: ${{ vars.MAX_STORIES }}
+      MONTHLY_BUDGET_USD: ${{ vars.MONTHLY_BUDGET_USD }}
+      GOOGLE_GENAI_USE_VERTEXAI: ${{ vars.GOOGLE_GENAI_USE_VERTEXAI }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/run_daily.py
