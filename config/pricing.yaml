@@ -1,0 +1,25 @@
+# Prețuri Gemini API, nivel plătit, Standard, text. USD per 1 milion de tokeni.
+source: https://ai.google.dev/gemini-api/docs/pricing
+checked: 2026-12-16
+
+generation:
+  gemini-2.5-flash-lite:
+    input: 0.10
+    output: 0.40          # include tokenii de "thinking"
+    thinking: {thinking_budget: 0}
+  gemini-3.1-flash-lite:
+    input: 0.25
+    output: 1.50
+    thinking: {thinking_level: minimal}
+    shutdown: 2027-05-07
+  gemini-3.5-flash-lite:
+    input: 0.30
+    output: 2.50
+    thinking: {thinking_level: minimal}
+
+embedding:
+  gemini-embedding-001:
+    input: 0.15
+    shutdown: 2028-05-14
+  gemini-embedding-2:
+    input: 0.20
