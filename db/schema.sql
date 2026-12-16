@@ -64,3 +64,6 @@ CREATE TABLE IF NOT EXISTS runs (
     est_cost_usd      numeric(10,6) NOT NULL DEFAULT 0,
     error             text
 );
+
+-- Sursele cu același proprietar se numără o singură dată.
+ALTER TABLE sources ADD COLUMN IF NOT EXISTS owner_group text;

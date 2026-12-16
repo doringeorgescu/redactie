@@ -715,3 +715,13 @@ raportau X; azi B a corectat la Y.*”
 - `docs/lessons/` conține câte o lecție pentru fiecare fază, iar utilizatorul poate explica
   cu cuvintele lui: bucla unui agent, uneltele, sesiunea și `state`, `output_schema` /
   `output_key`, Sequential vs. Parallel, de ce unele părți nu sunt agenți.
+
+---
+
+## 11. Decizii care modifică planul
+
+- **2026-12-16 (C3):** analiza surselor se face pe **proprietari** (`sources.owner_group`), nu pe
+  stânga/dreapta: aproape toate au `lean: necunoscut`. Bara și textul de pe site arată câți
+  proprietari diferiți acoperă povestea. „Blindspot” = povești acoperite de prea puțini proprietari
+  (pragul se alege în Faza 9, pe date reale). Înlocuiește regula de 80% din Faza 9 și distribuția
+  stânga/centru/dreapta din secțiunea 8. `lean` rămâne în configurație și pe `/sources`.

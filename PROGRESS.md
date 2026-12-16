@@ -1,6 +1,6 @@
 # Progres
 
-## Faza curentă: 5 — sursele
+## Faza curentă: 6 — colectorul și extractorul
 
 ### Gata
 - Faza 0: unelte instalate; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat (confirmat de utilizator).
@@ -9,11 +9,12 @@
   `config/pricing.yaml`, `redactie/costs.py`.
 - Faza 3: agentul `reporter`, `redactie/agents/common.py`.
 - Faza 4: `db/schema.sql` aplicat, `redactie/db.py`.
+- Faza 5: 12 surse aprobate (C3), grupare pe proprietari (CLAUDE.md §11).
 - Neon: proiectul `jolly-fog-18354862` (`news-bulsshit-detector`, aws-eu-central-1, PG 18),
   org `org-gentle-credit-11937050`, legat prin `neon init`. `DATABASE_URL` e în `.env`.
 
 ### Urmează
-- 🛑 C3: utilizatorul aprobă `config/sources.yaml` (propunere scrisă). Apoi: încărcare în `sources`, lecția 5.
+- Faza 6, apoi 7 (grupare).
 
 ### Note
 - În Faza 4 NU se creează alt proiect Neon; se folosește cel existent.

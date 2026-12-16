@@ -1,4 +1,5 @@
-# PROPUNERE, neaprobată (🛑 C3). Etichetele nu sunt fapte certe. Verificat: 2026-12-16.
+# Aprobat de utilizator (C3) pe 2026-12-16. Etichetele nu sunt fapte certe.
+# owner_group: sursele cu același proprietar au aceeași valoare.
 sources:
 - slug: digi24
   name: Digi24
@@ -6,6 +7,7 @@ sources:
   rss_url: https://www.digi24.ro/rss
   lean: necunoscut
   owner: Grupul Digi; acționar majoritar Zoltán Teszári
+  owner_group: digi
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://en.wikipedia.org/wiki/Zolt%C3%A1n_Tesz%C3%A1ri'
 - slug: stirileprotv
   name: Știrile ProTV
@@ -13,6 +15,7 @@ sources:
   rss_url: https://stirileprotv.ro/rss
   lean: necunoscut
   owner: PRO TV (CME), deținut de PPF Group
+  owner_group: ppf
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://en.wikipedia.org/wiki/Pro_TV'
 - slug: antena3
   name: Antena 3 CNN
@@ -20,6 +23,7 @@ sources:
   rss_url: https://www.antena3.ro/rss
   lean: necunoscut
   owner: Antena TV Group (Intact), asociat familiei Voiculescu
+  owner_group: intact
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://en.wikipedia.org/wiki/Intact_Media_Group'
 - slug: realitatea
   name: Realitatea
@@ -27,6 +31,7 @@ sources:
   rss_url: https://www.realitatea.net/rss
   lean: necunoscut
   owner: Asociat cu Maricel Păcuraru și Cozmin Gușă (date despre postul TV; pentru site neconfirmat)
+  owner_group: realitatea
   notes: Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. https://en.wikipedia.org/wiki/Realitatea_Plus
 - slug: hotnews
   name: HotNews
@@ -34,6 +39,7 @@ sources:
   rss_url: https://hotnews.ro/feed
   lean: necunoscut
   owner: ZYX Publishing (Dragoș Vîlcu)
+  owner_group: zyx
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://hotnews.ro/despre-hotnews'
 - slug: g4media
   name: G4Media
@@ -41,6 +47,7 @@ sources:
   rss_url: https://www.g4media.ro/feed
   lean: necunoscut
   owner: Titluri Quality (Radu Budeanu), din 2025
+  owner_group: budeanu
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://hotnews.ro/grupul-de-presa-al-lui-radu-budeanu-a-cumparat-g4media-2043673'
 - slug: gandul
   name: Gândul
@@ -48,6 +55,7 @@ sources:
   rss_url: https://www.gandul.ro/feed
   lean: necunoscut
   owner: Radu Budeanu
+  owner_group: budeanu
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://www.qmagazine.ro/radu-budeanu-proprietarul-gandul-a-cumparat-agentia-mediafax/'
 - slug: adevarul
   name: Adevărul
@@ -55,6 +63,7 @@ sources:
   rss_url: https://adevarul.ro/rss/index
   lean: necunoscut
   owner: Adevărul Holding (Cristian Burci), date mai vechi, neconfirmate pentru 2026
+  owner_group: adevarul-holding
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://en.wikipedia.org/wiki/Adev%C4%83rul_Holding'
 - slug: libertatea
   name: Libertatea
@@ -62,6 +71,7 @@ sources:
   rss_url: https://www.libertatea.ro/feed
   lean: necunoscut
   owner: Ringier (Elveția)
+  owner_group: ringier
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://ro.wikipedia.org/wiki/Informa%C8%9Bia_Bucure%C8%99tiului'
 - slug: news_ro
   name: News.ro
@@ -69,6 +79,7 @@ sources:
   rss_url: https://www.news.ro/rss
   lean: necunoscut
   owner: N.RO Agenția de Știri SRL (acționariat din 2016)
+  owner_group: news-ro
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://hotnews.ro/agentia-de-presa-news-ro-a-fostilor-angajati-mediafax-s-a-lansat-oficial-cine-sunt-actionarii-482810'
 - slug: activenews
   name: ActiveNews
@@ -76,6 +87,7 @@ sources:
   rss_url: https://www.activenews.ro/rss
   lean: dreapta
   owner: Media Root (Mihail-Dorian Vorel)
+  owner_group: media-root
   notes: 'Se descrie ca site de orientare conservatoare: https://www.napocanews.ro/2019/02/analiza-activenews-cine-sunt-proprietarii-mass-mediei-din-romania.html Proprietar: https://context.ro/reteaua-activenews-ro-conspiratii-anti-ue-alimentate-cu-fonduri-europene/'
 - slug: romaniatv
   name: România TV
@@ -83,4 +95,5 @@ sources:
   rss_url: https://www.romaniatv.net/feed
   lean: necunoscut
   owner: Sebastian Ghiță (date despre postul TV)
+  owner_group: ghita
   notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://ro.wikipedia.org/wiki/RTV_(canal_TV)'
