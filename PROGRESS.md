@@ -1,6 +1,6 @@
 # Progres
 
-## Faza curentă: 8 — comparatorul
+## Faza curentă: 9 — echipa per poveste
 
 ### Gata
 - Faza 0: unelte instalate; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat (confirmat de utilizator).
@@ -12,11 +12,12 @@
 - Faza 5: 12 surse aprobate (C3), grupare pe proprietari (CLAUDE.md §11).
 - Faza 6: `collector.py`, `extractor.py`, `web.py`; ~1000 articole / 48h.
 - Faza 7: `clustering.py`, prag 0,12, vectori 768.
+- Faza 8: comparator, `validation.py`, `pipeline.py`; ~0,0046 USD / poveste.
 - Neon: proiectul `jolly-fog-18354862` (`news-bulsshit-detector`, aws-eu-central-1, PG 18),
   org `org-gentle-credit-11937050`, legat prin `neon init`. `DATABASE_URL` e în `.env`.
 
 ### Urmează
-- Faza 8, apoi 9 (echipa per poveste).
+- Faza 9 (cu `Workflow`: SequentialAgent/ParallelAgent sunt depreciate în ADK 2.16).
 
 ### Note
 - În Faza 4 NU se creează alt proiect Neon; se folosește cel existent.
