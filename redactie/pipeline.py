@@ -12,9 +12,8 @@ from google.adk.sessions import BaseSessionService, InMemorySessionService
 from google.genai import types
 from psycopg.types.json import Jsonb
 
-from redactie import costs, db, settings, validation
+from redactie import blindspot, clustering, costs, db, settings, text, validation
 
-MAX_CHARS = 6000
 APP_NAME = "redactie"
 
 
@@ -45,7 +44,7 @@ def load_story(story_id: int) -> list[dict]:
 
 def visible_text(article: dict) -> str:
     """Exact ce vede modelul, deci și textul în care căutăm citatele."""
-    return f"{article['title']}\n{(article['text'] or '')[:MAX_CHARS]}"
+    return text.visible(article["title"], article["text"])
 
 
 def articles_block(articles: list[dict]) -> str:
@@ -87,25 +86,56 @@ def save_analysis(story_id: int, kind: str, data: dict) -> None:
         )
 
 
-async def compare_story(story_id: int, usage: Usage) -> dict:
-    # Import aici: agentul citește modelul din .env când e construit.
-    from redactie.agents.comparator.agent import root_agent
+def count_owners() -> int:
+    with db.connect() as conn:
+        (total,) = conn.execute(
+            "SELECT count(DISTINCT owner_group) FROM sources WHERE active"
+        ).fetchone()
+    return total
+
+
+async def analyze_story(story_id: int, usage: Usage, sessions: BaseSessionService | None = None,
+                        session_id: str | None = None, events: list | None = None) -> dict:
+    """Rulează echipa pe o poveste, verifică citatele și salvează cele patru analize."""
+    # Import aici: agenții citesc modelul din .env când sunt construiți.
+    from redactie.agents.story_team.agent import root_agent
 
     articles = load_story(story_id)
     state = await run_agent(
-        root_agent, {"articles": articles_block(articles)}, "Compară articolele.", usage
+        root_agent,
+        {
+            "articles": articles_block(articles),
+            "article_index": "\n".join(
+                f"{a['id']} | {a['source']} | {a['url']} | {a['title']}" for a in articles
+            ),
+            "article_ids": [a["id"] for a in articles],
+            "today": clustering.today().isoformat(),
+        },
+        "Analizează povestea.", usage, sessions, session_id, events,
     )
-    result = validation.validate_comparison(
-        state["comparison"], {a["source"]: visible_text(a) for a in articles}
-    )
-    save_analysis(story_id, "comparison", result)
-    return result
+    texts = {a["source"]: visible_text(a) for a in articles}
+    urls = {a["source"]: a["url"] for a in articles}
+    results = {
+        "comparison": validation.validate_comparison(state["comparison"], texts),
+        "bs_report": validation.validate_bs_report(state["bs_report"], texts, urls),
+        "summary": state["story_summary"],
+        "blindspot": blindspot.coverage(articles, count_owners()),
+    }
+    for kind, data in results.items():
+        save_analysis(story_id, kind, data)
+    return results
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
-    total = Usage()
-    output = asyncio.run(compare_story(int(sys.argv[1]), total))
-    print(json.dumps(output, ensure_ascii=False, indent=2))
+    total, events = Usage(), []
+    output = asyncio.run(analyze_story(int(sys.argv[1]), total, events=events))
+    start = events[0].timestamp
+    for event in events:
+        kinds = [p.function_call.name for p in (event.content.parts if event.content else []) or []
+                 if p.function_call]
+        print(f"{event.timestamp - start:6.2f}s {event.author:17} {', '.join(kinds)}")
+    print(json.dumps({k: v for k, v in output.items() if k != "comparison"},
+                     ensure_ascii=False, indent=2))
     print(f"tokeni: {total.input_tokens} intrare, {total.output_tokens} ieșire; "
           f"cost estimat: {total.cost_usd:.5f} USD")

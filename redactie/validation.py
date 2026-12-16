@@ -50,3 +50,14 @@ def validate_comparison(comparison: dict, texts: dict[str, str]) -> dict:
 
     omissions = [o for o in comparison.get("omissions", []) if o["source"] in texts]
     return {"shared_facts": facts, "divergences": divergences, "omissions": omissions}
+
+
+def validate_bs_report(report: dict, texts: dict[str, str], urls: dict[str, str]) -> dict:
+    flags = []
+    for flag in report.get("flags", []):
+        if quote_in_text(flag["quote"], texts.get(flag["source"], "")):
+            # Adresa o luăm din bază, nu de la model.
+            flags.append({**flag, "url": urls[flag["source"]]})
+        else:
+            log.warning("Semnalare eliminată [%s]: %s", flag["source"], flag["quote"])
+    return {"flags": flags}

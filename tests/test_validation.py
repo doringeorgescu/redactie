@@ -24,3 +24,10 @@ def test_divergence_without_two_verified_sources_is_dropped():
     result = validation.validate_comparison(comparison, {"a": TEXT, "b": TEXT})
     assert result == {"shared_facts": [], "divergences": [],
                       "omissions": [{"source": "a", "missing": "m"}]}
+
+
+def test_bs_flag_needs_real_quote_and_gets_url_from_database():
+    flags = [{"source": "a", "quote": "Salariul minim va crește", "url": "gresit"},
+             {"source": "a", "quote": "nu există în text", "url": "x"}]
+    result = validation.validate_bs_report({"flags": flags}, {"a": TEXT}, {"a": "https://a"})
+    assert result == {"flags": [{**flags[0], "url": "https://a"}]}

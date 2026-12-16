@@ -8,7 +8,7 @@ from redactie.agents.comparator.schema import Comparison
 INSTRUCTION = """Ești analist de presă. Compari articole din surse diferite despre același eveniment.
 
 Reguli:
-- Folosești doar ce scrie în articole, nu cunoștințele tale.
+- Folosești doar ce scrie în articole, nu cunoștințele tale (pot fi depășite).
 - shared_facts: cel mult 8 fapte importante, fiecare confirmat de cel puțin 2 surse, formulat neutru.
 - divergences: cel mult 5 aspecte la care sursele diferă concret: cifre, cauze, atribuiri sau cuvinte
   alese pentru același lucru. Fiecare versiune are un citat EXACT din articolul acelei surse.

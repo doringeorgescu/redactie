@@ -1,6 +1,6 @@
 # Progres
 
-## Faza curentă: 9 — echipa per poveste
+## Faza curentă: 10 — evaluarea detectorului
 
 ### Gata
 - Faza 0: unelte instalate; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat (confirmat de utilizator).
@@ -13,11 +13,12 @@
 - Faza 6: `collector.py`, `extractor.py`, `web.py`; ~1000 articole / 48h.
 - Faza 7: `clustering.py`, prag 0,12, vectori 768.
 - Faza 8: comparator, `validation.py`, `pipeline.py`; ~0,0046 USD / poveste.
+- Faza 9: `story_team` cu `Workflow`; ~0,01 USD / poveste; povești 2 și 4 analizate.
 - Neon: proiectul `jolly-fog-18354862` (`news-bulsshit-detector`, aws-eu-central-1, PG 18),
   org `org-gentle-credit-11937050`, legat prin `neon init`. `DATABASE_URL` e în `.env`.
 
 ### Urmează
-- Faza 9 (cu `Workflow`: SequentialAgent/ParallelAgent sunt depreciate în ADK 2.16).
+- Faza 10 (include capcane „cunoștințe depășite”), apoi 11.
 
 ### Note
 - În Faza 4 NU se creează alt proiect Neon; se folosește cel existent.
