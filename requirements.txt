@@ -5,3 +5,4 @@ pydantic
 pyyaml
 pytest
 feedparser
+psycopg[binary]

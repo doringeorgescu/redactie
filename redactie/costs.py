@@ -2,6 +2,7 @@
 
 import yaml
 
+from redactie import db
 from redactie.settings import ROOT
 
 
@@ -30,6 +31,10 @@ def estimate_cost(model: str, usage) -> float:
 
 
 def month_cost_usd() -> float:
-    """Costul lunii curente, din tabelul `runs`."""
-    # Tabelul apare în Faza 4; până atunci nu există nimic de adunat.
-    return 0.0
+    """Costul estimat al lunii curente (UTC), din tabelul `runs`."""
+    with db.connect() as conn:
+        (total,) = conn.execute(
+            "SELECT coalesce(sum(est_cost_usd), 0) FROM runs "
+            "WHERE started_at >= date_trunc('month', now(), 'UTC')"
+        ).fetchone()
+    return float(total)
