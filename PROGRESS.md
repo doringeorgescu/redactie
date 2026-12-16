@@ -1,6 +1,6 @@
 # Progres
 
-## Faza curentă: 12 — GitHub Actions
+## Faza curentă: 13 — site-ul (🛑 C5)
 
 ### Gata
 - Faza 0: unelte instalate; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat (confirmat de utilizator).
@@ -16,13 +16,15 @@
 - Faza 9: `story_team` cu `Workflow`; ~0,01 USD / poveste; povești 2 și 4 analizate.
 - Faza 10: evaluare BS: recall 100%, precizie 73% (slab: titlu_vs_continut). C4 opțional.
 - Faza 11: `chief_editor`, `run_daily.py`, `DatabaseSessionService`; prima rulare ok (0,022 USD).
+- Faza 12: workflow zilnic; prima rulare CI ok (5 povești, 0,041 USD).
 - Neon: proiectul `jolly-fog-18354862` (`news-bulsshit-detector`, aws-eu-central-1, PG 18),
   org `org-gentle-credit-11937050`, legat prin `neon init`. `DATABASE_URL` e în `.env`.
 
 ### Urmează
-- Faza 12, apoi 13 (site, 🛑 C5).
+- Faza 13: site în `web/`, apoi 🛑 C5.
 
 ### Note
 - În Faza 4 NU se creează alt proiect Neon; se folosește cel existent.
 - `gemini-3.1-flash-lite` se închide la 2027-05-07.
 - Thinking per model: câmpul `thinking` din `config/pricing.yaml`.
+- Deschis: detectorul pune uneori în `source` „Nume (id)” în loc de slug; semnalarea se pierde.
