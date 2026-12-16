@@ -1,6 +1,6 @@
 # Progres
 
-## Faza curentă: 7 — gruparea în povești
+## Faza curentă: 8 — comparatorul
 
 ### Gata
 - Faza 0: unelte instalate; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat (confirmat de utilizator).
@@ -11,15 +11,14 @@
 - Faza 4: `db/schema.sql` aplicat, `redactie/db.py`.
 - Faza 5: 12 surse aprobate (C3), grupare pe proprietari (CLAUDE.md §11).
 - Faza 6: `collector.py`, `extractor.py`, `web.py`; ~1000 articole / 48h.
+- Faza 7: `clustering.py`, prag 0,12, vectori 768.
 - Neon: proiectul `jolly-fog-18354862` (`news-bulsshit-detector`, aws-eu-central-1, PG 18),
   org `org-gentle-credit-11937050`, legat prin `neon init`. `DATABASE_URL` e în `.env`.
 
 ### Urmează
-- Faza 7, apoi 8 (comparatorul).
+- Faza 8, apoi 9 (echipa per poveste).
 
 ### Note
 - În Faza 4 NU se creează alt proiect Neon; se folosește cel existent.
 - `gemini-3.1-flash-lite` se închide la 2027-05-07.
-- Faza 7: de verificat cum trimite `gemini-embedding-2` mai multe texte într-un apel
-  (să întoarcă un vector per text).
 - Thinking per model: câmpul `thinking` din `config/pricing.yaml`.

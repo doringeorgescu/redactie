@@ -7,3 +7,5 @@ pytest
 feedparser
 psycopg[binary]
 trafilatura
+scikit-learn
+numpy
