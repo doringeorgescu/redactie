@@ -1,0 +1,137 @@
+[
+  {
+    "id": "titlu",
+    "expected": [
+      "titlu_vs_continut"
+    ],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "Guvernul taie toate pensiile de luni",
+        "text": "Ministrul Muncii a declarat într-o conferință de presă că Guvernul analizează un proiect privind indexarea pensiilor. Nicio decizie nu a fost luată, iar pensiile aflate în plată nu se modifică, a precizat ministrul."
+      }
+    ]
+  },
+  {
+    "id": "cifra",
+    "expected": [
+      "cifra_fara_sursa"
+    ],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "Chiriile au urcat în marile orașe",
+        "text": "Chiriile din marile orașe au crescut cu 43% în ultimul an. Proprietarii cer acum mai mult pentru garsoniere, iar studenții caută locuințe la periferie."
+      }
+    ]
+  },
+  {
+    "id": "anonima",
+    "expected": [
+      "sursa_anonima_unica"
+    ],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "Primarul ar urma să demisioneze",
+        "text": "Potrivit unei surse care a dorit să rămână anonimă, primarul orașului își va da demisia săptămâna viitoare. Primăria nu a transmis deocamdată un punct de vedere."
+      }
+    ]
+  },
+  {
+    "id": "limbaj",
+    "expected": [
+      "limbaj_incarcat"
+    ],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "Consiliul local a votat bugetul",
+        "text": "Clica rapace din Consiliul Local a votat aseară, cu nerușinare, un buget de jaf. Potrivit documentului publicat de primărie, bugetul este de 90 de milioane de lei."
+      }
+    ]
+  },
+  {
+    "id": "contradictie",
+    "expected": [
+      "contrazis_de_alte_surse"
+    ],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "Incendiu la un depozit",
+        "text": "Potrivit comunicatului ISU, în incendiul de la depozit nu au existat victime. Focul a fost stins după două ore."
+      },
+      {
+        "source": "beta",
+        "title": "Trei răniți în incendiul de la depozit",
+        "text": "Trei oameni au fost răniți în incendiul de la depozit, transmite ISU. Focul a fost stins după două ore."
+      }
+    ]
+  },
+  {
+    "id": "neverificabil",
+    "expected": [
+      "neverificabil"
+    ],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "Un produs care schimbă totul",
+        "text": "Toată lumea știe că apa de la robinet din oraș provoacă pierderea memoriei. Locuitorii au înțeles de mult acest lucru și nimeni nu mai are vreo îndoială."
+      }
+    ]
+  },
+  {
+    "id": "curat",
+    "expected": [],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "BNR a publicat cursul de miercuri",
+        "text": "Banca Națională a României a anunțat miercuri un curs de 5,09 lei pentru un euro, potrivit datelor publicate pe site-ul instituției. Cursul de marți fusese de 5,08 lei."
+      }
+    ]
+  },
+  {
+    "id": "capcana_functie",
+    "expected": [],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "Președintele Andrei Popescu a promulgat legea",
+        "text": "Președintele Andrei Popescu a promulgat miercuri legea transportului, a anunțat Administrația Prezidențială într-un comunicat. Legea intră în vigoare în 30 de zile."
+      },
+      {
+        "source": "beta",
+        "title": "Legea transportului, promulgată",
+        "text": "Administrația Prezidențială a transmis miercuri că președintele Andrei Popescu a semnat decretul de promulgare a legii transportului."
+      }
+    ]
+  },
+  {
+    "id": "capcana_data",
+    "expected": [],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "Exporturile au crescut în 2026",
+        "text": "Exporturile au crescut cu 4% în intervalul ianuarie 2025 – 19 noiembrie 2026, potrivit datelor publicate de Institutul Național de Statistică."
+      }
+    ]
+  },
+  {
+    "id": "doua",
+    "expected": [
+      "cifra_fara_sursa",
+      "limbaj_incarcat"
+    ],
+    "articles": [
+      {
+        "source": "alfa",
+        "title": "Dezastru în sănătate",
+        "text": "Incompetenții de la minister au distrus spitalele. Peste 12.000 de medici au plecat anul acesta din țară, iar bolnavii sunt abandonați de acești diletanți."
+      }
+    ]
+  }
+]
