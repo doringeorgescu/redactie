@@ -77,3 +77,10 @@ sources:
   lean: dreapta
   owner: Media Root (Mihail-Dorian Vorel)
   notes: 'Se descrie ca site de orientare conservatoare: https://www.napocanews.ro/2019/02/analiza-activenews-cine-sunt-proprietarii-mass-mediei-din-romania.html Proprietar: https://context.ro/reteaua-activenews-ro-conspiratii-anti-ue-alimentate-cu-fonduri-europene/'
+- slug: romaniatv
+  name: România TV
+  homepage: https://www.romaniatv.net
+  rss_url: https://www.romaniatv.net/feed
+  lean: necunoscut
+  owner: Sebastian Ghiță (date despre postul TV)
+  notes: 'Nu am găsit o bază verificabilă pentru o orientare stânga/dreapta. Proprietar: https://ro.wikipedia.org/wiki/RTV_(canal_TV)'
