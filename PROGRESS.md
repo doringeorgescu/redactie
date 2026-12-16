@@ -1,6 +1,6 @@
 # Progres
 
-## Faza curentă: 11 — redactorul-șef și rularea completă
+## Faza curentă: 12 — GitHub Actions
 
 ### Gata
 - Faza 0: unelte instalate; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat (confirmat de utilizator).
@@ -15,11 +15,12 @@
 - Faza 8: comparator, `validation.py`, `pipeline.py`; ~0,0046 USD / poveste.
 - Faza 9: `story_team` cu `Workflow`; ~0,01 USD / poveste; povești 2 și 4 analizate.
 - Faza 10: evaluare BS: recall 100%, precizie 73% (slab: titlu_vs_continut). C4 opțional.
+- Faza 11: `chief_editor`, `run_daily.py`, `DatabaseSessionService`; prima rulare ok (0,022 USD).
 - Neon: proiectul `jolly-fog-18354862` (`news-bulsshit-detector`, aws-eu-central-1, PG 18),
   org `org-gentle-credit-11937050`, legat prin `neon init`. `DATABASE_URL` e în `.env`.
 
 ### Urmează
-- Faza 11, apoi 12 (GitHub Actions).
+- Faza 12, apoi 13 (site, 🛑 C5).
 
 ### Note
 - În Faza 4 NU se creează alt proiect Neon; se folosește cel existent.

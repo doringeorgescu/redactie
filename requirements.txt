@@ -1,4 +1,4 @@
-google-adk
+google-adk[db]
 google-genai
 python-dotenv
 pydantic
