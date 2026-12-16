@@ -13,7 +13,7 @@
   org `org-gentle-credit-11937050`, legat prin `neon init`. `DATABASE_URL` e în `.env`.
 
 ### Urmează
-- Faza 5: propunerea surselor, apoi 🛑 C3.
+- 🛑 C3: utilizatorul aprobă `config/sources.yaml` (propunere scrisă). Apoi: încărcare în `sources`, lecția 5.
 
 ### Note
 - În Faza 4 NU se creează alt proiect Neon; se folosește cel existent.
