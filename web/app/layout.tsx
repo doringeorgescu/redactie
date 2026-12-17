@@ -6,7 +6,7 @@ import "./globals.css";
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  title: "Pe Bune — aceeași știre, mai multe surse",
+  title: { default: "Pe Bune — aceeași știre, mai multe surse", template: "%s — Pe Bune" },
   description:
     "Cum raportează aceeași poveste surse românești diferite: partea comună, unde diferă, ce lipsește.",
   openGraph: {
@@ -38,10 +38,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </picture>
               <span className="whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg">pe bune</span>
             </Link>
-            <ul className="flex items-center sm:gap-1">
+            {/* Pe ecrane înguste meniul se derulează orizontal, în loc să iasă din antet. */}
+            <ul className="flex min-w-0 items-center overflow-x-auto [scrollbar-width:none] sm:gap-1 [&::-webkit-scrollbar]:hidden">
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="pill !px-2 !text-xs sm:!px-3.5 sm:!text-[0.8125rem]">
+                  <Link href={n.href} className="pill whitespace-nowrap !px-2 !text-xs sm:!px-3.5 sm:!text-[0.8125rem]">
                     {n.label}
                   </Link>
                 </li>

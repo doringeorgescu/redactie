@@ -26,11 +26,20 @@ def quote_in_text(quote: str, text: str) -> bool:
     return len(needle) >= MIN_QUOTE and needle in normalize(text)
 
 
+def resolve_source(source: str, known) -> str | None:
+    """Modelul scrie uneori „Nume (slug)” în loc de slug: recuperăm slug-ul real, dacă e neîndoielnic."""
+    if source in known:
+        return source
+    found = {k for k in known if re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", source)}
+    return found.pop() if len(found) == 1 else None
+
+
 def validate_comparison(comparison: dict, texts: dict[str, str]) -> dict:
     """texts: slug sursă -> textul pe care l-a văzut modelul (titlu + articol)."""
     facts = []
     for fact in comparison.get("shared_facts", []):
-        supporters = list(dict.fromkeys(s for s in fact["supported_by"] if s in texts))
+        resolved = (resolve_source(s, texts) for s in fact["supported_by"])
+        supporters = list(dict.fromkeys(s for s in resolved if s))
         if len(supporters) >= 2:
             facts.append({**fact, "supported_by": supporters})
         else:
@@ -40,24 +49,27 @@ def validate_comparison(comparison: dict, texts: dict[str, str]) -> dict:
     for divergence in comparison.get("divergences", []):
         versions = []
         for version in divergence["versions"]:
-            if quote_in_text(version["quote"], texts.get(version["source"], "")):
-                versions.append(version)
+            source = resolve_source(version["source"], texts)
+            if source and quote_in_text(version["quote"], texts[source]):
+                versions.append({**version, "source": source})
             else:
                 log.warning("Citat eliminat [%s]: %s", version["source"], version["quote"])
         # O „diferență” cu o singură sursă rămasă nu mai compară nimic.
         if len({v["source"] for v in versions}) >= 2:
             divergences.append({**divergence, "versions": versions})
 
-    omissions = [o for o in comparison.get("omissions", []) if o["source"] in texts]
+    omissions = [{**o, "source": resolve_source(o["source"], texts)}
+                 for o in comparison.get("omissions", []) if resolve_source(o["source"], texts)]
     return {"shared_facts": facts, "divergences": divergences, "omissions": omissions}
 
 
 def validate_bs_report(report: dict, texts: dict[str, str], urls: dict[str, str]) -> dict:
     flags = []
     for flag in report.get("flags", []):
-        if quote_in_text(flag["quote"], texts.get(flag["source"], "")):
+        source = resolve_source(flag["source"], texts)
+        if source and quote_in_text(flag["quote"], texts[source]):
             # Adresa o luăm din bază, nu de la model.
-            flags.append({**flag, "url": urls[flag["source"]]})
+            flags.append({**flag, "source": source, "url": urls[source]})
         else:
             log.warning("Semnalare eliminată [%s]: %s", flag["source"], flag["quote"])
     return {"flags": flags}

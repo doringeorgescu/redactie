@@ -49,9 +49,17 @@ function Section({
 
 const SEVERITY_DOT = { low: "bg-stone-400", medium: "bg-amber-500", high: "bg-red-500" } as const;
 
+export async function generateMetadata({ params }: PageProps<"/story/[id]">) {
+  const { id } = await params;
+  if (!/^\d{1,9}$/.test(id)) return {};
+  const story = await getStory(Number(id));
+  return story ? { title: story.summary.title, description: story.summary.summary.slice(0, 200) } : {};
+}
+
 export default async function StoryPage({ params }: PageProps<"/story/[id]">) {
   const { id } = await params;
-  if (!/^\d+$/.test(id)) notFound();
+  // Max 9 cifre: un număr mai mare nu încape în coloana `integer` și ar da eroare 500 în loc de 404.
+  if (!/^\d{1,9}$/.test(id)) notFound();
   const story = await getStory(Number(id));
   if (!story) notFound();
 
@@ -214,8 +222,9 @@ export default async function StoryPage({ params }: PageProps<"/story/[id]">) {
           <ul className="mt-4 flex flex-wrap gap-2">
             {story.articles.map((a) => (
               <li key={a.slug}>
-                <ExtLink href={a.url} className="pill glass">
-                  {a.name} <span className="text-muted">· {a.owner}</span> <Arrow />
+                <ExtLink href={a.url} className="pill glass !rounded-2xl">
+                  {a.name} <span className="text-muted">· {a.owner}</span>{" "}
+                  <span className="shrink-0"><Arrow /></span>
                 </ExtLink>
               </li>
             ))}

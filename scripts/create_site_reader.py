@@ -9,7 +9,9 @@ from psycopg import sql
 from redactie import db, settings
 
 ROLE = "site_reader"
-TABLES = ["sources", "articles", "stories", "story_articles", "analyses", "digests"]
+TABLES = ["sources", "stories", "story_articles", "analyses", "digests"]
+# Pentru `articles` doar coloanele publice: textul complet și vectorii rămân interne (CLAUDE.md §6).
+ARTICLE_COLUMNS = ["id", "source_id", "url", "title", "summary", "image_url", "published_at", "fetched_at"]
 
 
 def main() -> None:
@@ -24,6 +26,9 @@ def main() -> None:
         conn.execute(sql.SQL("GRANT USAGE ON SCHEMA public TO {}").format(role))
         for table in TABLES:
             conn.execute(sql.SQL("GRANT SELECT ON {} TO {}").format(sql.Identifier(table), role))
+        conn.execute(sql.SQL("REVOKE ALL ON articles FROM {}").format(role))
+        conn.execute(sql.SQL("GRANT SELECT ({}) ON articles TO {}").format(
+            sql.SQL(", ").join(map(sql.Identifier, ARTICLE_COLUMNS)), role))
 
     parts = urlsplit(settings.require("DATABASE_URL"))
     netloc = f"{ROLE}:{quote(password)}@{parts.netloc.rsplit('@', 1)[1]}"

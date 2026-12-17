@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { sql } from "./db";
 
 export type Summary = { title: string; summary: string };
@@ -137,7 +138,8 @@ export async function getStoryCards(runDate: string): Promise<StoryCard[]> {
     });
 }
 
-export async function getStory(id: number): Promise<StoryDetail | null> {
+// `cache`: generateMetadata și pagina cer aceeași poveste în aceeași cerere, o singură interogare.
+export const getStory = cache(async (id: number): Promise<StoryDetail | null> => {
   const stories = await sql`
     SELECT id, run_date::text AS run_date FROM stories WHERE id = ${id}`;
   if (stories.length === 0) return null;
@@ -168,7 +170,7 @@ export async function getStory(id: number): Promise<StoryDetail | null> {
       image: r.image_url,
     })),
   };
-}
+});
 
 export async function getSources() {
   const rows = await sql`

@@ -27,11 +27,14 @@
 - `vercel git connect` eșuează: aplicația Vercel din GitHub nu are acces la repo-ul privat.
   Reparare: https://github.com/apps/vercel → Configure → alege repo-ul `redactie`, apoi `vercel git connect`.
   Deploy-urile se pot face și manual (`vercel --prod`).
-- Detectorul pune uneori în `source` „Nume (id)” în loc de slug; semnalarea se pierde.
 - `titlu_vs_continut` dă alarme false (precizie 25% în evaluare).
 - Blindspot: poveștile din top au 7–10 proprietari, deci pagina `/blindspots` e de obicei goală.
 
 ### Note
+- Audit (2026-12-17): reparate `/story/<număr uriaș>` (500 → 404), anteturi de securitate (CSP, nosniff, X-Frame-Options,
+  Referrer-Policy, Permissions-Policy), `site_reader` nu mai poate citi `articles.full_text`/`embedding` (grant pe coloane),
+  titluri de tab pe fiecare pagină, meniu derulabil pe ecrane înguste, `robots.txt`, slug recuperat din „Nume (slug)”.
+  Rămase: `npm audit` și `pip-audit` curate; injecție de prompt prin articole redusă doar prin instrucțiuni + validarea citatelor.
 - Pragul 0,95 de continuitate a fost ales pe un singur caz clar; de revăzut după câteva zile de date.
 - Rularea cu update-uri a costat 0,068 USD (față de ~0,04); de urmărit în `runs`.
 - Bara stânga/centru/dreapta e hașurată („neîncadrate”) până se completează `lean` în `config/sources.yaml`.

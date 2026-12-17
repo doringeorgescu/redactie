@@ -31,3 +31,15 @@ def test_bs_flag_needs_real_quote_and_gets_url_from_database():
              {"source": "a", "quote": "nu există în text", "url": "x"}]
     result = validation.validate_bs_report({"flags": flags}, {"a": TEXT}, {"a": "https://a"})
     assert result == {"flags": [{**flags[0], "url": "https://a"}]}
+
+
+def test_source_written_as_name_and_slug_is_recovered():
+    flags = [{"source": "Digi24 (a)", "quote": "Salariul minim va crește", "url": "x"}]
+    result = validation.validate_bs_report({"flags": flags}, {"a": TEXT, "ab": TEXT}, {"a": "https://a", "ab": "https://ab"})
+    assert result["flags"][0]["source"] == "a" and result["flags"][0]["url"] == "https://a"
+
+
+def test_ambiguous_or_unknown_source_is_dropped():
+    flags = [{"source": "a și ab", "quote": "Salariul minim va crește", "url": "x"},
+             {"source": "zzz", "quote": "Salariul minim va crește", "url": "x"}]
+    assert validation.validate_bs_report({"flags": flags}, {"a": TEXT, "ab": TEXT}, {"a": "u", "ab": "u"}) == {"flags": []}

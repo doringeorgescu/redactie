@@ -4,7 +4,7 @@ import { formatDate } from "@/lib/format";
 
 export const revalidate = 3600;
 
-export const metadata = { title: "Arhivă — Pe Bune" };
+export const metadata = { title: "Arhivă" };
 
 export default async function Archive() {
   const days = await getArchive(14);

@@ -3,6 +3,7 @@ import { Arrow } from "@/components/Icons";
 import { getSources } from "@/lib/data";
 import { LEAN_LABELS } from "@/lib/format";
 
+export const metadata = { title: "Surse" };
 export const revalidate = 3600;
 
 export default async function Sources() {

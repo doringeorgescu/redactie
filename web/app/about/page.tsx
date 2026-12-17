@@ -1,3 +1,4 @@
+export const metadata = { title: "Despre" };
 export const revalidate = 3600;
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {

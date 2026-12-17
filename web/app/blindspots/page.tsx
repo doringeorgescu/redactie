@@ -1,6 +1,7 @@
 import StoryList from "@/components/StoryList";
 import { getLatestDigest, getStoryCards } from "@/lib/data";
 
+export const metadata = { title: "Blindspots" };
 export const revalidate = 3600;
 
 export default async function Blindspots() {

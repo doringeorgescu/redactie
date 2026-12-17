@@ -1,12 +1,18 @@
 import { notFound } from "next/navigation";
 import DigestView from "@/components/DigestView";
 import { getDigest } from "@/lib/data";
+import { formatDate } from "@/lib/format";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
 
 export function generateStaticParams() {
   return [];
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ date: string }> }) {
+  const { date } = await params;
+  return { title: /^\d{4}-\d{2}-\d{2}$/.test(date) ? formatDate(date) : "Arhivă" };
 }
 
 export default async function Day({ params }: { params: Promise<{ date: string }> }) {

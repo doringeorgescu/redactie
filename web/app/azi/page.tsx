@@ -2,6 +2,7 @@ import DigestView from "@/components/DigestView";
 import { getLatestDigest } from "@/lib/data";
 
 export const revalidate = 3600;
+export const metadata = { title: "Azi" };
 
 export default async function Home() {
   const digest = await getLatestDigest();
