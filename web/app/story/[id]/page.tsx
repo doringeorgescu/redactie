@@ -6,7 +6,7 @@ import { Alert, Arrow, Check, Eye, Split } from "@/components/Icons";
 import OwnerBar from "@/components/OwnerBar";
 import SectionNav from "@/components/SectionNav";
 import StoryImage from "@/components/StoryImage";
-import { getStory } from "@/lib/data";
+import { getStory, mayExistStory } from "@/lib/data";
 import { CATEGORY_LABELS, LEAN_LABELS, SEVERITY_LABELS, formatDate, shortQuote } from "@/lib/format";
 
 export const revalidate = 3600;
@@ -51,7 +51,7 @@ const SEVERITY_DOT = { low: "bg-stone-400", medium: "bg-amber-500", high: "bg-re
 
 export async function generateMetadata({ params }: PageProps<"/story/[id]">) {
   const { id } = await params;
-  if (!/^\d{1,9}$/.test(id)) return {};
+  if (!/^\d{1,9}$/.test(id) || !(await mayExistStory(Number(id)))) return {};
   const story = await getStory(Number(id));
   return story ? { title: story.summary.title, description: story.summary.summary.slice(0, 200) } : {};
 }
@@ -60,6 +60,7 @@ export default async function StoryPage({ params }: PageProps<"/story/[id]">) {
   const { id } = await params;
   // Max 9 cifre: un număr mai mare nu încape în coloana `integer` și ar da eroare 500 în loc de 404.
   if (!/^\d{1,9}$/.test(id)) notFound();
+  if (!(await mayExistStory(Number(id)))) notFound();
   const story = await getStory(Number(id));
   if (!story) notFound();
 

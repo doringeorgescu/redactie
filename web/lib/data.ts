@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { sql } from "./db";
 
@@ -65,6 +66,38 @@ export async function getLatestDigest() {
     SELECT run_date::text AS run_date, data FROM digests
     ORDER BY run_date DESC LIMIT 1`;
   return rows[0] as { run_date: string; data: Digest } | undefined;
+}
+
+// Listele de id-uri/date valide, ținute 5 minute în cache. Un bot care cere mii de ID-uri inexistente
+// primește 404 din această listă, fără să mai trezească baza de date (Neon Free are ore de calcul limitate).
+const cachedStoryIds = unstable_cache(
+  async () => (await sql`SELECT id FROM stories`).map((r) => r.id as number),
+  ["valid-story-ids"],
+  { revalidate: 300 },
+);
+const cachedDigestDates = unstable_cache(
+  async () => (await sql`SELECT run_date::text AS d FROM digests`).map((r) => r.d as string),
+  ["valid-digest-dates"],
+  { revalidate: 300 },
+);
+
+// false = sigur nu există (fără interogare); true = poate exista, verifică în bază.
+// Id-urile sunt seriale: un id sub maximul cunoscut care nu e în listă e un gol, iar unul mult peste
+// maxim nu există încă. Doar fereastra imediat peste maxim rămâne „posibilă” (povești apărute după cache).
+export async function mayExistStory(id: number) {
+  const ids = await cachedStoryIds();
+  if (ids.includes(id)) return true;
+  const max = Math.max(0, ...ids);
+  return id > max && id <= max + 200;
+}
+
+export async function mayExistDigest(date: string) {
+  const dates = await cachedDigestDates();
+  if (dates.includes(date)) return true;
+  // O zi nouă (după ultima din cache, până mâine) poate apărea între două reîmprospătări.
+  const latest = dates.reduce((a, b) => (a > b ? a : b), "0000-00-00");
+  const tomorrow = new Date(Date.now() + 36 * 3600 * 1000).toISOString().slice(0, 10);
+  return date > latest && date <= tomorrow;
 }
 
 export async function getDigest(runDate: string) {

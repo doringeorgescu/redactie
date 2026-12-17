@@ -31,6 +31,10 @@
 - Blindspot: poveștile din top au 7–10 proprietari, deci pagina `/blindspots` e de obicei goală.
 
 ### Note
+- Protecție la boți (2026-12-17): id-uri/date inexistente primesc 404 dintr-o listă ținută 5 min în cache, fără interogare în Neon
+  (`mayExistStory`, `mayExistDigest` în `web/lib/data.ts`); regulă firewall Vercel `rate-limit-pagini-dinamice`
+  (300 cereri/min per IP pe `/story` și `/arhiva`, blocare 1 min; se vede cu `vercel firewall rules list`).
+  Un IP care depășește limita primește 403/429 pe tot site-ul pe durata blocării (confirmat la test).
 - Audit (2026-12-17): reparate `/story/<număr uriaș>` (500 → 404), anteturi de securitate (CSP, nosniff, X-Frame-Options,
   Referrer-Policy, Permissions-Policy), `site_reader` nu mai poate citi `articles.full_text`/`embedding` (grant pe coloane),
   titluri de tab pe fiecare pagină, meniu derulabil pe ecrane înguste, `robots.txt`, slug recuperat din „Nume (slug)”.
