@@ -1,19 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
+  --background: #f4f3ee;
+  --foreground: #15140f;
+  --muted: #6a675e;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-solid: #ffffff;
+  --line: rgba(21, 20, 15, 0.1);
+  --glass: rgba(255, 255, 255, 0.55);
+  --accent: #ff4d2e;
+  --lean-left: #3b82f6;
+  --lean-center: #a1a1aa;
+  --lean-right: #f97316;
+  --lean-unknown: rgba(21, 20, 15, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0c0a09;
-    --foreground: #e7e5e4;
+    --background: #0a0a0b;
+    --foreground: #f1f0ec;
+    --muted: #9b978d;
+    --surface: rgba(255, 255, 255, 0.045);
+    --surface-solid: #141416;
+    --line: rgba(255, 255, 255, 0.1);
+    --glass: rgba(255, 255, 255, 0.08);
+    --lean-unknown: rgba(255, 255, 255, 0.14);
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fundal discret: o lumină caldă sus, ca pagina să nu fie plată. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 28rem at 50% -8rem, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid var(--line);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background 0.15s, transform 0.15s;
+}
+
+a.pill:hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+a.pill:active {
+  transform: scale(0.97);
+}
+
+.hatched {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--lean-unknown) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

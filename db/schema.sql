@@ -67,3 +67,6 @@ CREATE TABLE IF NOT EXISTS runs (
 
 -- Sursele cu același proprietar se numără o singură dată.
 ALTER TABLE sources ADD COLUMN IF NOT EXISTS owner_group text;
+
+-- Adresa imaginii articolului (doar legătură, imaginea nu se copiază).
+ALTER TABLE articles ADD COLUMN IF NOT EXISTS image_url text;

@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
+import BiasBar from "@/components/BiasBar";
+import ExtLink from "@/components/ExtLink";
+import { Alert, Arrow, Check, Eye, Split } from "@/components/Icons";
 import OwnerBar from "@/components/OwnerBar";
+import StoryImage from "@/components/StoryImage";
 import { getStory } from "@/lib/data";
-import { CATEGORY_LABELS, SEVERITY_LABELS, formatDate, safeUrl, shortQuote } from "@/lib/format";
+import { CATEGORY_LABELS, LEAN_LABELS, SEVERITY_LABELS, formatDate, shortQuote } from "@/lib/format";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -11,16 +15,37 @@ export function generateStaticParams() {
   return [];
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+const SECTIONS = [
+  { id: "comun", label: "Partea comună" },
+  { id: "diferente", label: "Unde diferă" },
+  { id: "titluri", label: "Cum au titrat" },
+  { id: "lipseste", label: "Ce lipsește" },
+  { id: "semnalari", label: "Semnalări" },
+];
+
+function Section({
+  id,
+  title,
+  icon,
+  children,
+}: {
+  id: string;
+  title: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="mt-10">
-      <h2 className="border-b border-stone-200 pb-2 text-sm font-semibold uppercase tracking-wide text-stone-500 dark:border-stone-800">
+    <section id={id} className="card p-6 md:p-8">
+      <h2 className="flex items-center gap-2.5 text-xl font-semibold tracking-tight">
+        <span className="glass grid h-8 w-8 place-items-center rounded-full">{icon}</span>
         {title}
       </h2>
-      <div className="mt-4 space-y-4">{children}</div>
+      <div className="mt-5 space-y-4">{children}</div>
     </section>
   );
 }
+
+const SEVERITY_DOT = { low: "bg-stone-400", medium: "bg-amber-500", high: "bg-red-500" } as const;
 
 export default async function StoryPage({ params }: PageProps<"/story/[id]">) {
   const { id } = await params;
@@ -31,108 +56,165 @@ export default async function StoryPage({ params }: PageProps<"/story/[id]">) {
   const names = Object.fromEntries(story.articles.map((a) => [a.slug, a.name]));
   const name = (slug: string) => names[slug] ?? slug;
   const total = story.articles.length;
+  const hero = story.articles.find((a) => a.image)?.image ?? null;
 
   return (
     <>
-      <p className="text-sm uppercase tracking-wide text-stone-500">{formatDate(story.runDate)}</p>
-      <h1 className="mt-2 text-3xl font-bold leading-tight">{story.summary.title}</h1>
-      <div className="mt-4 max-w-md">
-        <OwnerBar owners={story.blindspot.owners} total={story.blindspot.total_owners} />
-        <p className="mt-1 text-sm text-stone-500">
-          {story.blindspot.sources} surse · {story.blindspot.owners} proprietari diferiți
-        </p>
-      </div>
-      <p className="mt-4 text-stone-700 dark:text-stone-300">{story.summary.summary}</p>
-
-      <Section title="✔ Ce spun toți (miezul comun)">
-        {story.comparison.shared_facts.length === 0 && <p className="text-stone-500">Nimic de afișat.</p>}
-        {story.comparison.shared_facts.map((f, i) => (
-          <p key={i}>
-            {f.fact}{" "}
-            <span className="whitespace-nowrap rounded bg-stone-200 px-1.5 py-0.5 text-xs dark:bg-stone-800">
-              confirmat de {f.supported_by.length}/{total}
-            </span>
+      <div className="grid items-end gap-8 md:grid-cols-5">
+        <div className="md:col-span-3">
+          <p className="text-sm font-medium uppercase tracking-widest text-muted">
+            {formatDate(story.runDate)}
           </p>
+          <h1 className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-tight md:text-5xl">
+            {story.summary.title}
+          </h1>
+          <p className="mt-5 text-lg leading-relaxed text-muted">{story.summary.summary}</p>
+        </div>
+        <StoryImage src={hero} alt="" className="aspect-[4/3] rounded-3xl md:col-span-2" />
+      </div>
+
+      <div className="card mt-8 p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">Acoperire</h2>
+          <p className="text-sm text-muted">
+            <strong className="text-foreground">{story.blindspot.sources}</strong> surse ·{" "}
+            <strong className="text-foreground">{story.blindspot.owners}</strong> proprietari diferiți
+          </p>
+        </div>
+        <div className="mt-4">
+          <BiasBar leans={story.articles.map((a) => a.lean)} size="lg" legend />
+        </div>
+        <div className="mt-5 max-w-sm">
+          <OwnerBar owners={story.blindspot.owners} total={story.blindspot.total_owners} />
+          <p className="mt-1.5 text-xs text-muted">
+            Proprietari care au acoperit povestea, din {story.blindspot.total_owners} monitorizați
+          </p>
+        </div>
+      </div>
+
+      <nav
+        aria-label="Secțiuni"
+        className="glass sticky top-[4.5rem] z-20 -mx-1 mt-6 flex gap-1 overflow-x-auto rounded-full p-1.5"
+      >
+        {SECTIONS.map((s) => (
+          <a key={s.id} href={`#${s.id}`} className="pill shrink-0">
+            {s.label}
+          </a>
         ))}
-      </Section>
+      </nav>
 
-      <Section title="⇄ Unde diferă">
-        {story.comparison.divergences.length === 0 && (
-          <p className="text-stone-500">Nu am găsit diferențe concrete verificabile prin citat.</p>
-        )}
-        {story.comparison.divergences.map((d, i) => (
-          <div key={i}>
-            <h3 className="font-medium">{d.topic}</h3>
-            <ul className="mt-2 space-y-2">
-              {d.versions.map((v, j) => (
-                <li key={j} className="text-sm">
-                  <strong>{name(v.source)}:</strong> {v.claim}
-                  <blockquote className="mt-1 border-l-2 border-stone-300 pl-3 text-stone-600 dark:border-stone-700 dark:text-stone-400">
-                    „{shortQuote(v.quote)}”
-                  </blockquote>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </Section>
+      <div className="mt-6 space-y-5">
+        <Section id="comun" title="Partea comună" icon={<Check />}>
+          {story.comparison.shared_facts.length === 0 && <p className="text-muted">Nimic de afișat.</p>}
+          <ul className="space-y-3">
+            {story.comparison.shared_facts.map((f, i) => (
+              <li key={i} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1.5">
+                <span className="max-w-2xl leading-relaxed">{f.fact}</span>
+                <span className="pill glass shrink-0 !py-0.5 text-xs text-muted">
+                  confirmat de {f.supported_by.length}/{total}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-      <Section title="🗞 Cum au titrat">
-        <ul className="space-y-2 text-sm">
-          {story.articles.map((a) => (
-            <li key={a.slug}>
-              <strong>{a.name}:</strong> {a.title}
-            </li>
+        <Section id="diferente" title="Unde diferă" icon={<Split />}>
+          {story.comparison.divergences.length === 0 && (
+            <p className="text-muted">Nu am găsit diferențe concrete verificabile prin citat.</p>
+          )}
+          {story.comparison.divergences.map((d, i) => (
+            <div key={i}>
+              <h3 className="font-semibold">{d.topic}</h3>
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                {d.versions.map((v, j) => (
+                  <div key={j} className="rounded-2xl border border-line bg-foreground/[0.03] p-4">
+                    <p className="text-sm font-semibold">{name(v.source)}</p>
+                    <p className="mt-1 text-sm leading-relaxed">{v.claim}</p>
+                    <blockquote className="mt-3 border-l-2 border-accent pl-3 text-sm italic leading-relaxed text-muted">
+                      „{shortQuote(v.quote)}”
+                    </blockquote>
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
-        </ul>
-      </Section>
+        </Section>
 
-      <Section title="∅ Ce lipsește">
-        {story.comparison.omissions.length === 0 && <p className="text-stone-500">Nimic de afișat.</p>}
-        <ul className="space-y-2 text-sm">
-          {story.comparison.omissions.map((o, i) => (
-            <li key={i}>
-              <strong>{name(o.source)}:</strong> {o.missing}
-            </li>
+        <Section id="titluri" title="Cum au titrat" icon={<Eye />}>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {story.articles.map((a) => (
+              <li key={a.slug} className="flex gap-3 rounded-2xl border border-line bg-foreground/[0.03] p-3">
+                <StoryImage src={a.image} alt="" className="h-20 w-20 shrink-0 rounded-xl" />
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                    {a.name}
+                    {a.lean !== "necunoscut" && ` · ${LEAN_LABELS[a.lean]}`}
+                  </p>
+                  <p className="mt-1 line-clamp-3 text-sm font-medium leading-snug">{a.title}</p>
+                  <ExtLink href={a.url} className="mt-auto inline-flex items-center gap-1 pt-2 text-xs font-medium text-accent hover:underline">
+                    Citește la sursă <Arrow />
+                  </ExtLink>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="lipseste" title="Ce lipsește" icon={<Eye />}>
+          {story.comparison.omissions.length === 0 && <p className="text-muted">Nimic de afișat.</p>}
+          <ul className="space-y-3">
+            {story.comparison.omissions.map((o, i) => (
+              <li key={i} className="leading-relaxed">
+                <span className="font-semibold">{name(o.source)}:</span>{" "}
+                <span className="text-muted">{o.missing}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="semnalari" title="Detectorul de BS" icon={<Alert />}>
+          <p className="text-sm text-muted">
+            Semnalări automate, nu verdicte. Citatul e verificat în text; explicația e scrisă de un
+            model AI și poate fi greșită.
+          </p>
+          {story.flags.length === 0 && (
+            <p className="text-muted">Nicio semnalare care să treacă verificarea citatului.</p>
+          )}
+          {story.flags.map((f, i) => (
+            <div key={i} className="rounded-2xl border border-line bg-foreground/[0.03] p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="pill glass !py-0.5 text-xs">
+                  <span className={`h-2 w-2 rounded-full ${SEVERITY_DOT[f.severity]}`} />
+                  {CATEGORY_LABELS[f.category] ?? f.category}
+                </span>
+                <span className="text-xs text-muted">
+                  {name(f.source)} · gravitate {SEVERITY_LABELS[f.severity]}
+                </span>
+              </div>
+              <blockquote className="mt-3 border-l-2 border-accent pl-3 text-sm italic leading-relaxed text-muted">
+                „{shortQuote(f.quote)}”
+              </blockquote>
+              <p className="mt-3 text-sm leading-relaxed">{f.explanation}</p>
+              <ExtLink href={f.url} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">
+                Articolul original <Arrow />
+              </ExtLink>
+            </div>
           ))}
-        </ul>
-      </Section>
+        </Section>
 
-      <Section title="⚠ Detectorul de BS (semnalări automate, nu verdicte)">
-        {story.flags.length === 0 && (
-          <p className="text-stone-500">Nicio semnalare care să treacă verificarea citatului.</p>
-        )}
-        {story.flags.map((f, i) => (
-          <div key={i} className="rounded border border-stone-200 p-3 text-sm dark:border-stone-800">
-            <p className="font-medium">
-              {CATEGORY_LABELS[f.category] ?? f.category}{" "}
-              <span className="font-normal text-stone-500">
-                · gravitate {SEVERITY_LABELS[f.severity]} · {name(f.source)}
-              </span>
-            </p>
-            <blockquote className="mt-2 border-l-2 border-stone-300 pl-3 text-stone-600 dark:border-stone-700 dark:text-stone-400">
-              „{shortQuote(f.quote)}”
-            </blockquote>
-            <p className="mt-2">{f.explanation}</p>
-            <a href={safeUrl(f.url)} rel="noopener noreferrer" className="mt-2 inline-block underline">
-              Articolul original →
-            </a>
-          </div>
-        ))}
-      </Section>
-
-      <Section title="Sursele">
-        <ul className="space-y-1 text-sm">
-          {story.articles.map((a) => (
-            <li key={a.slug}>
-              <a href={safeUrl(a.url)} rel="noopener noreferrer" className="underline">
-                {a.name}
-              </a>{" "}
-              <span className="text-stone-500">· {a.owner}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
+        <section className="card p-6">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">Sursele</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {story.articles.map((a) => (
+              <li key={a.slug}>
+                <ExtLink href={a.url} className="pill glass">
+                  {a.name} <span className="text-muted">· {a.owner}</span> <Arrow />
+                </ExtLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </>
   );
 }

@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 import trafilatura
 
 from redactie import db, web
+from redactie.collector import clean_image_url
 
 WINDOW_HOURS = 48   # aceeași fereastră ca gruparea
 PAUSE_SECONDS = 1.0
@@ -16,6 +17,12 @@ PAUSE_SECONDS = 1.0
 
 def extract_text(page: bytes) -> str | None:
     return trafilatura.extract(page, include_comments=False, include_tables=False)
+
+
+def page_image(page: bytes) -> str | None:
+    """Imaginea principală declarată de pagină (og:image)."""
+    metadata = trafilatura.extract_metadata(page)
+    return clean_image_url(metadata.image) if metadata else None
 
 
 def _robots(url: str) -> RobotFileParser:
@@ -37,9 +44,10 @@ def _extract_source(rows: list[tuple]) -> list[tuple]:
         if not rules.can_fetch(web.USER_AGENT, url):
             continue
         try:
-            text = extract_text(web.fetch(url))
+            page = web.fetch(url)
+            text = extract_text(page)
             if text:
-                done.append((text, article_id))
+                done.append((text, page_image(page), article_id))
         except Exception as error:
             print(f"  nu am putut extrage {url}: {error}")
         time.sleep(PAUSE_SECONDS)
@@ -65,7 +73,9 @@ def extract() -> tuple[int, int]:
         for future in as_completed([pool.submit(_extract_source, r) for r in by_source.values()]):
             done = future.result()
             with db.connect() as conn:
-                conn.cursor().executemany("UPDATE articles SET full_text = %s WHERE id = %s", done)
+                conn.cursor().executemany(
+                    "UPDATE articles SET full_text = %s, "
+                    "image_url = coalesce(image_url, %s) WHERE id = %s", done)
             filled += len(done)
     return len(rows), filled
 

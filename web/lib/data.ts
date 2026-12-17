@@ -33,14 +33,18 @@ export type StoryCard = {
   summary: Summary;
   flags: number;
   blindspot: Blindspot;
+  image: string | null;
+  leans: string[];
+  sourceNames: string[];
 };
 export type StoryArticle = {
   slug: string;
   name: string;
   owner: string;
-  ownerGroup: string;
+  lean: string;
   url: string;
   title: string;
+  image: string | null;
 };
 export type StoryDetail = {
   id: number;
@@ -64,6 +68,13 @@ export async function getStoryCards(runDate: string): Promise<StoryCard[]> {
     SELECT st.id, a.kind, a.data FROM stories st
     JOIN analyses a ON a.story_id = st.id
     WHERE st.run_date = ${runDate}`;
+  const media = await sql`
+    SELECT st.id, s.name, s.lean, ar.image_url FROM stories st
+    JOIN story_articles sa ON sa.story_id = st.id
+    JOIN articles ar ON ar.id = sa.article_id
+    JOIN sources s ON s.id = ar.source_id
+    WHERE st.run_date = ${runDate} ORDER BY s.name`;
+
   const byStory = new Map<number, Record<string, unknown>>();
   for (const row of rows) {
     const entry = byStory.get(row.id) ?? {};
@@ -72,12 +83,18 @@ export async function getStoryCards(runDate: string): Promise<StoryCard[]> {
   }
   return [...byStory.entries()]
     .filter(([, e]) => e.summary && e.blindspot)
-    .map(([id, e]) => ({
-      id,
-      summary: e.summary as Summary,
-      flags: ((e.bs_report as { flags: unknown[] } | undefined)?.flags ?? []).length,
-      blindspot: e.blindspot as Blindspot,
-    }));
+    .map(([id, e]) => {
+      const m = media.filter((r) => r.id === id);
+      return {
+        id,
+        summary: e.summary as Summary,
+        flags: ((e.bs_report as { flags: unknown[] } | undefined)?.flags ?? []).length,
+        blindspot: e.blindspot as Blindspot,
+        image: (m.find((r) => r.image_url)?.image_url as string | undefined) ?? null,
+        leans: m.map((r) => r.lean as string),
+        sourceNames: m.map((r) => r.name as string),
+      };
+    });
 }
 
 export async function getStory(id: number): Promise<StoryDetail | null> {
@@ -88,7 +105,7 @@ export async function getStory(id: number): Promise<StoryDetail | null> {
   const by = Object.fromEntries(analyses.map((r) => [r.kind, r.data]));
   if (!by.summary || !by.comparison || !by.blindspot) return null;
   const articles = await sql`
-    SELECT s.slug, s.name, s.owner, s.owner_group, a.url, a.title
+    SELECT s.slug, s.name, s.owner, s.lean, a.url, a.title, a.image_url
     FROM story_articles sa
     JOIN articles a ON a.id = sa.article_id
     JOIN sources s ON s.id = a.source_id
@@ -104,9 +121,10 @@ export async function getStory(id: number): Promise<StoryDetail | null> {
       slug: r.slug,
       name: r.name,
       owner: r.owner,
-      ownerGroup: r.owner_group,
+      lean: r.lean,
       url: r.url,
       title: r.title,
+      image: r.image_url,
     })),
   };
 }

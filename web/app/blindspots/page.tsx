@@ -10,19 +10,19 @@ export default async function Blindspots() {
     : [];
   return (
     <>
-      <h1 className="text-3xl font-bold">Blindspots</h1>
-      <p className="mt-3 text-stone-700 dark:text-stone-300">
-        Povești acoperite de cel mult 3 proprietari de presă diferiți din cei monitorizați.
-        Etichetele stânga/dreapta lipsesc pentru aproape toate sursele, deci numărăm proprietarii.
+      <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">Blindspots</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        Povești acoperite de cel mult 3 proprietari de presă diferiți din cei monitorizați. Pentru
+        aproape toate sursele nu avem o orientare verificabilă, deci numărăm proprietarii.
       </p>
-      <div className="mt-6">
+      <div className="mt-8">
         {stories.length ? (
-          <StoryList stories={stories} />
+          <StoryList stories={stories} hero={false} />
         ) : (
-          <p className="text-stone-500">
-            Azi nicio poveste analizată nu are acoperire atât de mică: cele mai importante
-            povești sunt, de regulă, acoperite de mulți proprietari.
-          </p>
+          <div className="card p-8 text-muted">
+            Azi nicio poveste analizată nu are acoperire atât de mică: cele mai importante povești
+            sunt, de regulă, acoperite de mulți proprietari.
+          </div>
         )}
       </div>
     </>

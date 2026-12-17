@@ -725,3 +725,10 @@ raportau X; azi B a corectat la Y.*”
   proprietari diferiți acoperă povestea. „Blindspot” = povești acoperite de prea puțini proprietari
   (pragul se alege în Faza 9, pe date reale). Înlocuiește regula de 80% din Faza 9 și distribuția
   stânga/centru/dreapta din secțiunea 8. `lean` rămâne în configurație și pe `/sources`.
+- **2026-12-17 (redesign):** numele site-ului este **Pe Bune** (logo în `assets/logo-source.jpeg`,
+  derivate generate cu `scripts/make_logo_assets.py`). „Miezul comun” se numește „Partea comună”.
+  Linkurile externe se deschid în tab nou. Site-ul afișează acum **imagini încărcate direct de pe
+  site-urile surselor** (`articles.image_url`, doar legătură, fără copiere), în plus față de regula din
+  §6; fiecare imagine duce la articolul original. Bara stânga/centru/dreapta există, dar sursele fără
+  etichetă aprobată apar „neîncadrate” (hașurat); culorile se activează completând `lean` în
+  `config/sources.yaml` (aprobat de utilizator).

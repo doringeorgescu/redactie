@@ -14,10 +14,16 @@ export default async function Home() {
 
   return (
     <>
-      <p className="text-sm uppercase tracking-wide text-stone-500">{formatDate(digest.run_date)}</p>
-      <h1 className="mt-2 text-3xl font-bold leading-tight">{digest.data.headline_of_day}</h1>
-      <p className="mt-3 text-lg text-stone-700 dark:text-stone-300">{digest.data.intro}</p>
-      <div className="mt-6">
+      <header className="max-w-3xl">
+        <p className="text-sm font-medium uppercase tracking-widest text-muted">
+          {formatDate(digest.run_date)}
+        </p>
+        <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
+          {digest.data.headline_of_day}
+        </h1>
+        <p className="mt-5 text-lg leading-relaxed text-muted">{digest.data.intro}</p>
+      </header>
+      <div className="mt-10">
         <StoryList stories={cards} />
       </div>
     </>

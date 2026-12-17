@@ -13,6 +13,7 @@ def test_parse_feed_normalizes_and_filters():
     assert article["title"] == "Primul & cel mai nou"
     assert article["summary"] == "Un rezumat"
     assert article["published_at"] == datetime(2026, 12, 16, 20, 0, tzinfo=timezone.utc)
+    assert article["image_url"] == "https://img.exemplu.ro/a.jpg?w=800&h=600"
 
 
 def test_future_dates_are_clamped():

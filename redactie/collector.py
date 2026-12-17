@@ -27,6 +27,34 @@ def clean_text(value: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", value or "")).split())
 
 
+def image_from_entry(entry) -> str | None:
+    """Prima imagine declarată în RSS (media:content, thumbnail, enclosure sau <img> din rezumat)."""
+    candidates = [m.get("url") for m in entry.get("media_content", [])
+                  if m.get("medium") == "image" or str(m.get("type", "")).startswith("image")
+                  or not (m.get("medium") or m.get("type"))]
+    candidates += [m.get("url") for m in entry.get("media_thumbnail", [])]
+    candidates += [link.get("href") for link in entry.get("links", [])
+                   if link.get("rel") == "enclosure" and str(link.get("type", "")).startswith("image")]
+    html_parts = [entry.get("summary", "")] + [c.get("value", "") for c in entry.get("content", [])]
+    for part in html_parts:
+        found = re.search(r'<img[^>]+src=["\']([^"\']+)', part or "")
+        if found:
+            candidates.append(found.group(1))
+    return next((clean_image_url(c) for c in candidates if clean_image_url(c)), None)
+
+
+def clean_image_url(url: str | None) -> str | None:
+    if not url:
+        return None
+    url = html.unescape(url).strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    # Site-ul rulează pe https: o imagine http ar fi blocată.
+    if url.startswith("http://"):
+        url = "https://" + url[len("http://"):]
+    return url if url.startswith("https://") else None
+
+
 def parse_feed(data: bytes, now: datetime | None = None) -> list[dict]:
     now = now or datetime.now(timezone.utc)
     articles = []
@@ -46,6 +74,7 @@ def parse_feed(data: bytes, now: datetime | None = None) -> list[dict]:
             "title": title,
             "summary": clean_text(entry.get("summary", ""))[:2000],
             "published_at": published,
+            "image_url": image_from_entry(entry),
         })
     return articles
 
@@ -70,12 +99,16 @@ def collect() -> dict[str, dict]:
         added = 0
         with db.connect() as conn:
             for article in articles:
-                added += conn.execute(
-                    "INSERT INTO articles (source_id, url, title, summary, published_at) "
-                    "VALUES (%(source_id)s, %(url)s, %(title)s, %(summary)s, %(published_at)s) "
-                    "ON CONFLICT (url) DO NOTHING",
+                # xmax = 0 înseamnă rând nou; la cele vechi doar completăm imaginea lipsă.
+                row = conn.execute(
+                    "INSERT INTO articles (source_id, url, title, summary, published_at, image_url) "
+                    "VALUES (%(source_id)s, %(url)s, %(title)s, %(summary)s, %(published_at)s, %(image_url)s) "
+                    "ON CONFLICT (url) DO UPDATE SET image_url = EXCLUDED.image_url "
+                    "WHERE articles.image_url IS NULL AND EXCLUDED.image_url IS NOT NULL "
+                    "RETURNING (xmax = 0)",
                     article | {"source_id": source_id},
-                ).rowcount
+                ).fetchone()
+                added += bool(row and row[0])
         report[slug] = {"found": len(articles), "added": added, "error": error}
     return report
 
