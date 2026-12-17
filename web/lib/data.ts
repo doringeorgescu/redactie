@@ -1,0 +1,127 @@
+import { sql } from "./db";
+
+export type Summary = { title: string; summary: string };
+export type Comparison = {
+  shared_facts: { fact: string; supported_by: string[] }[];
+  divergences: {
+    topic: string;
+    versions: { source: string; claim: string; quote: string }[];
+  }[];
+  omissions: { source: string; missing: string }[];
+};
+export type BSFlag = {
+  category: string;
+  severity: "low" | "medium" | "high";
+  source: string;
+  url: string;
+  quote: string;
+  explanation: string;
+};
+export type Blindspot = {
+  sources: number;
+  owners: number;
+  total_owners: number;
+  blindspot: boolean;
+};
+export type Digest = {
+  headline_of_day: string;
+  intro: string;
+  story_order: number[];
+};
+export type StoryCard = {
+  id: number;
+  summary: Summary;
+  flags: number;
+  blindspot: Blindspot;
+};
+export type StoryArticle = {
+  slug: string;
+  name: string;
+  owner: string;
+  ownerGroup: string;
+  url: string;
+  title: string;
+};
+export type StoryDetail = {
+  id: number;
+  runDate: string;
+  summary: Summary;
+  comparison: Comparison;
+  flags: BSFlag[];
+  blindspot: Blindspot;
+  articles: StoryArticle[];
+};
+
+export async function getLatestDigest() {
+  const rows = await sql`
+    SELECT run_date::text AS run_date, data FROM digests
+    ORDER BY run_date DESC LIMIT 1`;
+  return rows[0] as { run_date: string; data: Digest } | undefined;
+}
+
+export async function getStoryCards(runDate: string): Promise<StoryCard[]> {
+  const rows = await sql`
+    SELECT st.id, a.kind, a.data FROM stories st
+    JOIN analyses a ON a.story_id = st.id
+    WHERE st.run_date = ${runDate}`;
+  const byStory = new Map<number, Record<string, unknown>>();
+  for (const row of rows) {
+    const entry = byStory.get(row.id) ?? {};
+    entry[row.kind] = row.data;
+    byStory.set(row.id, entry);
+  }
+  return [...byStory.entries()]
+    .filter(([, e]) => e.summary && e.blindspot)
+    .map(([id, e]) => ({
+      id,
+      summary: e.summary as Summary,
+      flags: ((e.bs_report as { flags: unknown[] } | undefined)?.flags ?? []).length,
+      blindspot: e.blindspot as Blindspot,
+    }));
+}
+
+export async function getStory(id: number): Promise<StoryDetail | null> {
+  const stories = await sql`
+    SELECT id, run_date::text AS run_date FROM stories WHERE id = ${id}`;
+  if (stories.length === 0) return null;
+  const analyses = await sql`SELECT kind, data FROM analyses WHERE story_id = ${id}`;
+  const by = Object.fromEntries(analyses.map((r) => [r.kind, r.data]));
+  if (!by.summary || !by.comparison || !by.blindspot) return null;
+  const articles = await sql`
+    SELECT s.slug, s.name, s.owner, s.owner_group, a.url, a.title
+    FROM story_articles sa
+    JOIN articles a ON a.id = sa.article_id
+    JOIN sources s ON s.id = a.source_id
+    WHERE sa.story_id = ${id} ORDER BY s.name`;
+  return {
+    id,
+    runDate: stories[0].run_date,
+    summary: by.summary,
+    comparison: by.comparison,
+    flags: by.bs_report?.flags ?? [],
+    blindspot: by.blindspot,
+    articles: articles.map((r) => ({
+      slug: r.slug,
+      name: r.name,
+      owner: r.owner,
+      ownerGroup: r.owner_group,
+      url: r.url,
+      title: r.title,
+    })),
+  };
+}
+
+export async function getSources() {
+  const rows = await sql`
+    SELECT slug, name, homepage, lean, owner, owner_group, notes
+    FROM sources WHERE active ORDER BY name`;
+  return rows as {
+    slug: string;
+    name: string;
+    homepage: string;
+    lean: string;
+    owner: string;
+    owner_group: string;
+    notes: string;
+  }[];
+}
