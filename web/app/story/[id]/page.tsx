@@ -3,6 +3,7 @@ import BiasBar from "@/components/BiasBar";
 import ExtLink from "@/components/ExtLink";
 import { Alert, Arrow, Check, Eye, Split } from "@/components/Icons";
 import OwnerBar from "@/components/OwnerBar";
+import SectionNav from "@/components/SectionNav";
 import StoryImage from "@/components/StoryImage";
 import { getStory } from "@/lib/data";
 import { CATEGORY_LABELS, LEAN_LABELS, SEVERITY_LABELS, formatDate, shortQuote } from "@/lib/format";
@@ -92,16 +93,7 @@ export default async function StoryPage({ params }: PageProps<"/story/[id]">) {
         </div>
       </div>
 
-      <nav
-        aria-label="Secțiuni"
-        className="glass sticky top-[4.5rem] z-20 -mx-1 mt-6 flex gap-1 overflow-x-auto rounded-full p-1.5"
-      >
-        {SECTIONS.map((s) => (
-          <a key={s.id} href={`#${s.id}`} className="pill shrink-0">
-            {s.label}
-          </a>
-        ))}
-      </nav>
+      <SectionNav items={SECTIONS} />
 
       <div className="mt-6 space-y-5">
         <Section id="comun" title="Partea comună" icon={<Check />}>

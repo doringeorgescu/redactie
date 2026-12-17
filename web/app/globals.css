@@ -41,7 +41,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 7rem;
+  scroll-padding-top: 9rem;
 }
 
 body {
@@ -67,6 +67,11 @@ body::before {
   -webkit-backdrop-filter: blur(16px) saturate(1.5);
   backdrop-filter: blur(16px) saturate(1.5);
   border: 1px solid var(--line);
+}
+
+.glass-sticky {
+  /* Barele lipicioase stau peste conținut: au nevoie de mai multă opacitate ca textul de sub ele să nu se citească. */
+  background: color-mix(in srgb, var(--background) 72%, transparent);
 }
 
 .card {

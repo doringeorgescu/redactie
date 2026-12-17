@@ -14,6 +14,7 @@
 - Faza 10: evaluare BS (recall 100%, precizie 73%). Faza 11: `scripts/run_daily.py`, sesiuni în Postgres.
 - Faza 12: `.github/workflows/daily.yml`; prima rulare CI ok (5 povești, 0,041 USD).
 - Redesign (2026-12-17): nume Pe Bune, logo, imagini din articole, bara de orientare, butoane glass.
+- Prima pagină (landing) la `/`; poveștile zilei la `/azi`; meniul de secțiuni de pe pagina unei povești urmărește derularea (`SectionNav`).
 - Faza 13: site în `web/`, rol `site_reader`, deploy: https://redactie-ten.vercel.app
 
 ### Urmează

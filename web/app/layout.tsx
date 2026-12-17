@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const NAV = [
-  { href: "/", label: "Azi" },
+  { href: "/azi", label: "Azi" },
   { href: "/blindspots", label: "Blindspots" },
   { href: "/sources", label: "Surse" },
   { href: "/about", label: "Despre" },
@@ -29,18 +29,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ro" className={`${geist.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <header className="sticky top-3 z-30 px-3">
-          <nav className="glass mx-auto flex max-w-5xl items-center justify-between rounded-full py-2 pl-5 pr-2 shadow-sm">
-            <Link href="/" className="flex items-center gap-2.5" aria-label="Pe Bune, prima pagină">
+          <nav className="glass glass-sticky mx-auto flex h-[3.25rem] max-w-5xl items-center justify-between rounded-full pl-4 pr-1.5 shadow-sm sm:pl-5 sm:pr-2">
+            <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Pe Bune, prima pagină">
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcSet="/logo-mark-dark.png" />
-                <img src="/logo-mark-light.png" alt="" width={29} height={34} className="h-[34px] w-auto" />
+                <img src="/logo-mark-light.png" alt="" width={29} height={34} className="h-[30px] w-auto sm:h-[34px]" />
               </picture>
-              <span className="text-lg font-extrabold tracking-tight">pe bune</span>
+              <span className="whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg">pe bune</span>
             </Link>
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center sm:gap-1">
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="pill !px-2.5 sm:!px-3.5">
+                  <Link href={n.href} className="pill !px-2 !text-xs sm:!px-3.5 sm:!text-[0.8125rem]">
                     {n.label}
                   </Link>
                 </li>

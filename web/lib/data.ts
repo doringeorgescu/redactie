@@ -143,3 +143,10 @@ export async function getSources() {
     notes: string;
   }[];
 }
+
+export async function getStats() {
+  const rows = await sql`
+    SELECT count(*)::int AS sources, count(DISTINCT owner_group)::int AS owners
+    FROM sources WHERE active`;
+  return rows[0] as { sources: number; owners: number };
+}
