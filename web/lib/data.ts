@@ -66,6 +66,42 @@ export async function getLatestDigest() {
   return rows[0] as { run_date: string; data: Digest } | undefined;
 }
 
+export async function getDigest(runDate: string) {
+  const rows = await sql`
+    SELECT run_date::text AS run_date, data FROM digests WHERE run_date = ${runDate}`;
+  return rows[0] as { run_date: string; data: Digest } | undefined;
+}
+
+// Zilele din ultimele `days` zile, cu titlurile poveștilor, pentru pagina de arhivă.
+export async function getArchive(days = 14) {
+  const digests = await sql`
+    SELECT run_date::text AS run_date, data FROM digests
+    WHERE run_date >= current_date - ${days}::int ORDER BY run_date DESC`;
+  const titles = await sql`
+    SELECT st.id, st.run_date::text AS run_date, a.data->>'title' AS title
+    FROM stories st JOIN analyses a ON a.story_id = st.id AND a.kind = 'summary'
+    WHERE st.run_date >= current_date - ${days}::int`;
+  return digests.map((d) => {
+    const own = titles.filter((t) => t.run_date === d.run_date);
+    const order = (d.data as Digest).story_order;
+    own.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    return {
+      runDate: d.run_date as string,
+      headline: (d.data as Digest).headline_of_day,
+      stories: own.map((t) => ({ id: t.id as number, title: t.title as string })),
+    };
+  });
+}
+
+// Ziua anterioară/următoare care are digest, pentru săgețile de navigare.
+export async function getNeighbours(runDate: string) {
+  const prev = await sql`
+    SELECT run_date::text AS d FROM digests WHERE run_date < ${runDate} ORDER BY run_date DESC LIMIT 1`;
+  const next = await sql`
+    SELECT run_date::text AS d FROM digests WHERE run_date > ${runDate} ORDER BY run_date LIMIT 1`;
+  return { prev: (prev[0]?.d as string) ?? null, next: (next[0]?.d as string) ?? null };
+}
+
 export async function getStoryCards(runDate: string): Promise<StoryCard[]> {
   const rows = await sql`
     SELECT st.id, a.kind, a.data FROM stories st

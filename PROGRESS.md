@@ -16,6 +16,7 @@
 - Redesign (2026-12-17): nume Pe Bune, logo, imagini din articole, bara de orientare, butoane glass.
 - Prima pagină (landing) la `/`; poveștile zilei la `/azi`; meniul de secțiuni de pe pagina unei povești urmărește derularea (`SectionNav`).
 - Faza 14: poveștile se leagă de zilele trecute (`continuity.py`, prag 0,95), agent `update_writer`, căsuță „Update” pe site. Lecția 14.
+- Arhivă (2026-12-17): `/arhiva` (ultimele 14 zile) și `/arhiva/AAAA-LL-ZZ`; `/azi` are săgeți între zile. Poveștile nu se șterg din bază.
 - Faza 13: site în `web/`, rol `site_reader`, deploy: https://redactie-ten.vercel.app
 
 ### Urmează

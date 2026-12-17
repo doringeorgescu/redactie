@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 
 const NAV = [
   { href: "/azi", label: "Azi" },
+  { href: "/arhiva", label: "Arhivă" },
   { href: "/blindspots", label: "Blindspots" },
   { href: "/sources", label: "Surse" },
   { href: "/about", label: "Despre" },
