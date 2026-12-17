@@ -1,30 +1,34 @@
 # Progres
 
-## Faza curentă: 13 — site-ul (🛑 C5)
+## Faza curentă: 13 — site-ul online, aștept 🛑 C5
 
 ### Gata
-- Faza 0: unelte instalate; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat (confirmat de utilizator).
-- Faza 1: `.venv` (Python 3.12), `requirements.txt`, `redactie/settings.py`, teste, repo privat `redactie`.
-- Faza 2: `GEMINI_MODEL=gemini-3.1-flash-lite`, `EMBEDDING_MODEL=gemini-embedding-2`,
-  `config/pricing.yaml`, `redactie/costs.py`.
-- Faza 3: agentul `reporter`, `redactie/agents/common.py`.
-- Faza 4: `db/schema.sql` aplicat, `redactie/db.py`.
-- Faza 5: 12 surse aprobate (C3), grupare pe proprietari (CLAUDE.md §11).
-- Faza 6: `collector.py`, `extractor.py`, `web.py`; ~1000 articole / 48h.
-- Faza 7: `clustering.py`, prag 0,12, vectori 768.
-- Faza 8: comparator, `validation.py`, `pipeline.py`; ~0,0046 USD / poveste.
-- Faza 9: `story_team` cu `Workflow`; ~0,01 USD / poveste; povești 2 și 4 analizate.
-- Faza 10: evaluare BS: recall 100%, precizie 73% (slab: titlu_vs_continut). C4 opțional.
-- Faza 11: `chief_editor`, `run_daily.py`, `DatabaseSessionService`; prima rulare ok (0,022 USD).
-- Faza 12: workflow zilnic; prima rulare CI ok (5 povești, 0,041 USD).
-- Neon: proiectul `jolly-fog-18354862` (`news-bulsshit-detector`, aws-eu-central-1, PG 18),
-  org `org-gentle-credit-11937050`, legat prin `neon init`. `DATABASE_URL` e în `.env`.
+- Faza 0: unelte; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat.
+- Faza 1: `.venv` (Python 3.12), `settings.py`, repo privat `redactie`.
+- Faza 2: `GEMINI_MODEL=gemini-3.1-flash-lite` (se închide 2027-05-07), `EMBEDDING_MODEL=gemini-embedding-2`.
+- Faza 3: agentul `reporter`. Faza 4: schema în Neon (proiect `jolly-fog-18354862`, Frankfurt).
+- Faza 5: 12 surse aprobate (C3); analiză pe proprietari (`owner_group`), vezi CLAUDE.md §11.
+- Faza 6: colector + extractor. Faza 7: grupare (prag 0,12, vectori 768).
+- Faza 8: comparator + validarea citatelor. Faza 9: `story_team` cu `Workflow`
+  (SequentialAgent/ParallelAgent sunt depreciate în ADK 2.16).
+- Faza 10: evaluare BS (recall 100%, precizie 73%). Faza 11: `scripts/run_daily.py`, sesiuni în Postgres.
+- Faza 12: `.github/workflows/daily.yml`; prima rulare CI ok (5 povești, 0,041 USD).
+- Faza 13: site în `web/`, rol `site_reader`, deploy: https://redactie-ten.vercel.app
 
 ### Urmează
-- Faza 13: site în `web/`, apoi 🛑 C5.
+- 🛑 C5: utilizatorul verifică site-ul.
+- Opțional: conectarea repo-ului la Vercel pentru deploy automat (vezi mai jos).
+- Faza 14 (opțională): povești care evoluează.
+
+### Probleme deschise
+- `vercel git connect` eșuează: aplicația Vercel din GitHub nu are acces la repo-ul privat.
+  Reparare: https://github.com/apps/vercel → Configure → alege repo-ul `redactie`, apoi `vercel git connect`.
+  Deploy-urile se pot face și manual (`vercel --prod`).
+- Detectorul pune uneori în `source` „Nume (id)” în loc de slug; semnalarea se pierde.
+- `titlu_vs_continut` dă alarme false (precizie 25% în evaluare).
+- Blindspot: poveștile din top au 7–10 proprietari, deci pagina `/blindspots` e de obicei goală.
 
 ### Note
-- În Faza 4 NU se creează alt proiect Neon; se folosește cel existent.
-- `gemini-3.1-flash-lite` se închide la 2027-05-07.
+- Cost: ~0,04 USD/zi pentru 5 povești (≈1,5 USD/lună, sub plafonul de 4 USD).
+- Faza 7: `gemini-embedding-2` cere câte un `Content` per text (altfel un singur vector).
 - Thinking per model: câmpul `thinking` din `config/pricing.yaml`.
-- Deschis: detectorul pune uneori în `source` „Nume (id)” în loc de slug; semnalarea se pierde.
