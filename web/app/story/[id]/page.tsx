@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import BiasBar from "@/components/BiasBar";
 import ExtLink from "@/components/ExtLink";
@@ -73,6 +74,20 @@ export default async function StoryPage({ params }: PageProps<"/story/[id]">) {
         </div>
         <StoryImage src={hero} alt="" className="aspect-[4/3] rounded-3xl md:col-span-2" />
       </div>
+
+      {story.update && (
+        <div className="card mt-8 p-6">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">
+            Update față de {formatDate(story.update.previous_date)}
+          </h2>
+          <p className="mt-3 leading-relaxed">{story.update.note}</p>
+          <p className="mt-3 text-sm">
+            <Link href={`/story/${story.update.previous_story_id}`} className="underline underline-offset-4">
+              Vezi povestea de atunci
+            </Link>
+          </p>
+        </div>
+      )}
 
       <div className="card mt-8 p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">

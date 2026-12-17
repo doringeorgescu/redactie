@@ -70,3 +70,9 @@ ALTER TABLE sources ADD COLUMN IF NOT EXISTS owner_group text;
 
 -- Adresa imaginii articolului (doar legătură, imaginea nu se copiază).
 ALTER TABLE articles ADD COLUMN IF NOT EXISTS image_url text;
+
+-- Faza 14: povești care continuă de la o zi la alta.
+ALTER TABLE stories ADD COLUMN IF NOT EXISTS previous_story_id integer REFERENCES stories(id) ON DELETE SET NULL;
+ALTER TABLE analyses DROP CONSTRAINT IF EXISTS analyses_kind_check;
+ALTER TABLE analyses ADD CONSTRAINT analyses_kind_check
+    CHECK (kind IN ('comparison','bs_report','summary','blindspot','update'));

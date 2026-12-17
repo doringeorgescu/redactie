@@ -23,6 +23,7 @@ export type Blindspot = {
   total_owners: number;
   blindspot: boolean;
 };
+export type StoryUpdate = { note: string; previous_story_id: number; previous_date: string };
 export type Digest = {
   headline_of_day: string;
   intro: string;
@@ -33,6 +34,7 @@ export type StoryCard = {
   summary: Summary;
   flags: number;
   blindspot: Blindspot;
+  hasUpdate: boolean;
   image: string | null;
   leans: string[];
   sourceNames: string[];
@@ -53,6 +55,7 @@ export type StoryDetail = {
   comparison: Comparison;
   flags: BSFlag[];
   blindspot: Blindspot;
+  update: StoryUpdate | null;
   articles: StoryArticle[];
 };
 
@@ -90,6 +93,7 @@ export async function getStoryCards(runDate: string): Promise<StoryCard[]> {
         summary: e.summary as Summary,
         flags: ((e.bs_report as { flags: unknown[] } | undefined)?.flags ?? []).length,
         blindspot: e.blindspot as Blindspot,
+        hasUpdate: Boolean(e.update),
         image: (m.find((r) => r.image_url)?.image_url as string | undefined) ?? null,
         leans: m.map((r) => r.lean as string),
         sourceNames: m.map((r) => r.name as string),
@@ -117,6 +121,7 @@ export async function getStory(id: number): Promise<StoryDetail | null> {
     comparison: by.comparison,
     flags: by.bs_report?.flags ?? [],
     blindspot: by.blindspot,
+    update: (by.update as StoryUpdate | undefined) ?? null,
     articles: articles.map((r) => ({
       slug: r.slug,
       name: r.name,

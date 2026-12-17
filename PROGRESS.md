@@ -1,6 +1,6 @@
 # Progres
 
-## Faza curentă: 13 — site-ul online, aștept 🛑 C5
+## Faza curentă: 14 gata — aștept 🛑 C5 (verificarea site-ului)
 
 ### Gata
 - Faza 0: unelte; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat.
@@ -15,12 +15,12 @@
 - Faza 12: `.github/workflows/daily.yml`; prima rulare CI ok (5 povești, 0,041 USD).
 - Redesign (2026-12-17): nume Pe Bune, logo, imagini din articole, bara de orientare, butoane glass.
 - Prima pagină (landing) la `/`; poveștile zilei la `/azi`; meniul de secțiuni de pe pagina unei povești urmărește derularea (`SectionNav`).
+- Faza 14: poveștile se leagă de zilele trecute (`continuity.py`, prag 0,95), agent `update_writer`, căsuță „Update” pe site. Lecția 14.
 - Faza 13: site în `web/`, rol `site_reader`, deploy: https://redactie-ten.vercel.app
 
 ### Urmează
 - 🛑 C5: utilizatorul verifică site-ul.
 - Opțional: conectarea repo-ului la Vercel pentru deploy automat (vezi mai jos).
-- Faza 14 (opțională): povești care evoluează.
 
 ### Probleme deschise
 - `vercel git connect` eșuează: aplicația Vercel din GitHub nu are acces la repo-ul privat.
@@ -31,6 +31,8 @@
 - Blindspot: poveștile din top au 7–10 proprietari, deci pagina `/blindspots` e de obicei goală.
 
 ### Note
+- Pragul 0,95 de continuitate a fost ales pe un singur caz clar; de revăzut după câteva zile de date.
+- Rularea cu update-uri a costat 0,068 USD (față de ~0,04); de urmărit în `runs`.
 - Bara stânga/centru/dreapta e hașurată („neîncadrate”) până se completează `lean` în `config/sources.yaml`.
 - Cost: ~0,04 USD/zi pentru 5 povești (≈1,5 USD/lună, sub plafonul de 4 USD).
 - Faza 7: `gemini-embedding-2` cere câte un `Content` per text (altfel un singur vector).

@@ -26,6 +26,7 @@ export default function StoryCard({ story, featured = false }: { story: Card; fe
           {story.blindspot.blindspot && (
             <span className="pill glass text-foreground">Blindspot</span>
           )}
+          {story.hasUpdate && <span className="pill glass text-foreground">Update</span>}
         </div>
         <span className="pill glass absolute bottom-3 left-3 text-foreground">
           {story.blindspot.sources} surse

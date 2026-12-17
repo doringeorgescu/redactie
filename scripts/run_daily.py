@@ -7,7 +7,7 @@ from google.adk.sessions import DatabaseSessionService
 from google.genai import errors
 from psycopg.types.json import Jsonb
 
-from redactie import clustering, collector, costs, db, extractor, pipeline, settings
+from redactie import clustering, collector, continuity, costs, db, extractor, pipeline, settings
 
 log = logging.getLogger("redactie")
 
@@ -90,6 +90,7 @@ async def run() -> str:
         log.info("Extragere: %s din %s", *reversed(extractor.extract()))
         story_ids, embedding_tokens = clustering.run()
         add_embedding_cost(usage, embedding_tokens)
+        log.info("Povești care continuă din zilele trecute: %d", len(continuity.link_previous(story_ids)))
 
         sessions = session_service()
         for story_id in story_ids:

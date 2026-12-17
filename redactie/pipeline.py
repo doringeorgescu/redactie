@@ -86,6 +86,43 @@ def save_analysis(story_id: int, kind: str, data: dict) -> None:
         )
 
 
+def story_digest(story_id: int) -> tuple[str, str] | None:
+    """Rezumatul și faptele comune ale unei povești salvate, ca text scurt pentru model."""
+    with db.connect() as conn:
+        rows = dict(conn.execute(
+            "SELECT kind, data FROM analyses WHERE story_id = %s AND kind IN ('summary','comparison')",
+            (story_id,),
+        ).fetchall())
+        (run_date,) = conn.execute("SELECT run_date FROM stories WHERE id = %s", (story_id,)).fetchone()
+    if "summary" not in rows:
+        return None
+    facts = "\n".join(f"- {f['fact']}" for f in rows.get("comparison", {}).get("shared_facts", []))
+    return run_date.isoformat(), f"{rows['summary']['summary']}\nFapte comune:\n{facts}"
+
+
+async def write_update(story_id: int, results: dict, usage: Usage,
+                       sessions: BaseSessionService | None, session_id: str | None) -> dict | None:
+    """Doar pentru povești legate de una veche; restul nu costă nimic în plus."""
+    from redactie.agents.update_writer.agent import root_agent
+
+    with db.connect() as conn:
+        (previous_id,) = conn.execute(
+            "SELECT previous_story_id FROM stories WHERE id = %s", (story_id,)
+        ).fetchone()
+    previous = story_digest(previous_id) if previous_id else None
+    if not previous:
+        return None
+    facts = "\n".join(f"- {f['fact']}" for f in results["comparison"]["shared_facts"])
+    state = await run_agent(
+        root_agent,
+        {"previous_date": previous[0], "previous": previous[1], "today": clustering.today().isoformat(),
+         "current": f"{results['summary']['summary']}\nFapte comune:\n{facts}"},
+        "Ce s-a schimbat?", usage, sessions, f"{session_id}-update" if session_id else None,
+    )
+    update = state["story_update"]
+    return {**update, "previous_story_id": previous_id, "previous_date": previous[0]}
+
+
 def count_owners() -> int:
     with db.connect() as conn:
         (total,) = conn.execute(
@@ -123,6 +160,10 @@ async def analyze_story(story_id: int, usage: Usage, sessions: BaseSessionServic
     }
     for kind, data in results.items():
         save_analysis(story_id, kind, data)
+    update = await write_update(story_id, results, usage, sessions, session_id)
+    if update and update["changed"]:
+        save_analysis(story_id, "update", update)
+        results["update"] = update
     return results
 
 
