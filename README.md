@@ -53,10 +53,4 @@ Detectorul nu spune ce e „fals” sau „adevărat”: semnalează probleme co
 
 Site-ul e în [web/](web/) (Next.js). Valorile secrete se citesc doar din variabile de mediu.
 
-## Documentație
-
-- [CLAUDE.md](CLAUDE.md): planul și deciziile proiectului
-- [PROGRESS.md](PROGRESS.md): unde am rămas
-- [docs/lessons/](docs/lessons/): câte o lecție pentru fiecare fază (agenții sunt în lecțiile 03, 08, 09, 10, 11 și 14)
-
 *Diagrama a fost generată cu [Archify](https://github.com/tt-a1i/archify).*
