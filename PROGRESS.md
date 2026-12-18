@@ -6,7 +6,7 @@
 - Faza 0: unelte; `gh`, `neonctl`, `vercel` autentificate; AI Studio configurat.
 - Faza 1: `.venv` (Python 3.12), `settings.py`, repo privat `redactie`.
 - Faza 2: `GEMINI_MODEL=gemini-3.1-flash-lite` (se închide 2027-05-07), `EMBEDDING_MODEL=gemini-embedding-2`.
-- Faza 3: agentul `reporter`. Faza 4: schema în Neon (proiect `jolly-fog-18354862`, Frankfurt).
+- Faza 3: agentul `reporter`. Faza 4: schema în Neon (Neon, Frankfurt).
 - Faza 5: 12 surse aprobate (C3); analiză pe proprietari (`owner_group`), vezi CLAUDE.md §11.
 - Faza 6: colector + extractor. Faza 7: grupare (prag 0,12, vectori 768).
 - Faza 8: comparator + validarea citatelor. Faza 9: `story_team` cu `Workflow`
