@@ -31,6 +31,7 @@
 - Blindspot: poveștile din top au 7–10 proprietari, deci pagina `/blindspots` e de obicei goală.
 
 ### Note
+- 2026-12-18: bara de orientare scoasă de pe site; README cu diagramă (`docs/architecture.svg`, generată cu Archify, skill instalat local și ignorat de git).
 - Protecție la boți (2026-12-17): id-uri/date inexistente primesc 404 dintr-o listă ținută 5 min în cache, fără interogare în Neon
   (`mayExistStory`, `mayExistDigest` în `web/lib/data.ts`); regulă firewall Vercel `rate-limit-pagini-dinamice`
   (300 cereri/min per IP pe `/story` și `/arhiva`, blocare 1 min; se vede cu `vercel firewall rules list`).

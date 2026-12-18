@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { StoryCard as Card } from "@/lib/data";
-import BiasBar from "./BiasBar";
+import OwnerBar from "./OwnerBar";
 import { Alert } from "./Icons";
 import StoryImage from "./StoryImage";
 
@@ -47,7 +47,7 @@ export default function StoryCard({ story, featured = false }: { story: Card; fe
           {story.summary.summary}
         </p>
         <div className="mt-auto pt-5">
-          <BiasBar leans={story.leans} />
+          <OwnerBar owners={story.blindspot.owners} total={story.blindspot.total_owners} />
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <span>
               {story.blindspot.owners} proprietari diferiți

@@ -12,3 +12,8 @@ web/.env*.local
 .adk/
 .vercel
 .vercel/
+
+# Archify: skill instalat local și ciorne de diagrame (doar docs/architecture.svg se versionează)
+.archify/
+.claude/skills/archify/
+skills-lock.json

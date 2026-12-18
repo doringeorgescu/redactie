@@ -1,5 +1,5 @@
 import Link from "next/link";
-import BiasBar from "@/components/BiasBar";
+import OwnerBar from "@/components/OwnerBar";
 import { Alert, Arrow, Check, Split } from "@/components/Icons";
 import StoryImage from "@/components/StoryImage";
 import { getLatestDigest, getStats, getStoryCards } from "@/lib/data";
@@ -26,7 +26,6 @@ const STEPS = [
 ];
 
 // Exemplu ilustrativ pentru a arăta ce înseamnă culorile; nu sunt date reale.
-const SAMPLE = ["stanga", "stanga", "centru", "centru", "centru", "dreapta", "dreapta", "necunoscut", "necunoscut"];
 
 export default async function Landing() {
   const [digest, stats] = await Promise.all([getLatestDigest(), getStats()]);
@@ -95,7 +94,7 @@ export default async function Landing() {
                       {s.summary.title}
                     </h3>
                     <div className="mt-4">
-                      <BiasBar leans={s.leans} />
+                      <OwnerBar owners={s.blindspot.owners} total={s.blindspot.total_owners} />
                       <p className="mt-2 text-xs text-muted">
                         {s.blindspot.sources} surse · {s.blindspot.owners} proprietari
                       </p>
@@ -128,21 +127,18 @@ export default async function Landing() {
         <div>
           <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Vezi cine a acoperit povestea</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Fiecare poveste are o bară cu orientarea surselor care au scris despre ea și numărul de
-            proprietari diferiți. Dacă o poveste apare doar la câțiva, e un blindspot.
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-muted">
-            Orientarea o arătăm doar unde avem o bază verificabilă. Restul rămân „neîncadrate”
-            (hașurat), nu le împărțim artificial între tabere.
+            Fiecare poveste arată câte surse au scris despre ea și câți proprietari diferiți le dețin. Două
+            site-uri ale aceluiași patron se numără o singură dată. Dacă o poveste apare doar la câțiva
+            proprietari, e un blindspot.
           </p>
         </div>
         <div className="card p-6">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted">Exemplu ilustrativ</p>
           <p className="mt-3 text-lg font-semibold leading-snug tracking-tight">
-            Cum ar arăta o poveste acoperită de toate taberele
+            O poveste acoperită de 9 din cei 11 proprietari
           </p>
-          <div className="mt-5">
-            <BiasBar leans={SAMPLE} size="lg" legend />
+          <div className="mt-5 max-w-sm">
+            <OwnerBar owners={9} total={11} />
           </div>
         </div>
       </section>

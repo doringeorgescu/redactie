@@ -38,11 +38,11 @@ export default function About() {
           <li>Nu măsoară orientarea politică a surselor; o semnalare nu înseamnă că sursa minte.</li>
         </ul>
       </Block>
-      <Block title="Bara de orientare">
+      <Block title="Bara de acoperire">
         <p>
-          Culorile arată orientarea surselor care au acoperit povestea. Pentru majoritatea surselor nu
-          există o bază verificabilă pentru o orientare stânga/dreapta, așa că apar ca „neîncadrate”
-          (hașurat), nu sunt împărțite artificial între tabere.
+          Arată câți dintre proprietarii monitorizați au scris despre poveste. Nu împărțim sursele între
+          „stânga” și „dreapta”: pentru majoritatea nu există o bază verificabilă, iar proprietarul se
+          poate stabili din surse publice.
         </p>
       </Block>
       <Block title="Drepturi de autor">

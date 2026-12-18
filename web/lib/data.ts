@@ -38,14 +38,12 @@ export type StoryCard = {
   blindspot: Blindspot;
   hasUpdate: boolean;
   image: string | null;
-  leans: string[];
   sourceNames: string[];
 };
 export type StoryArticle = {
   slug: string;
   name: string;
   owner: string;
-  lean: string;
   url: string;
   title: string;
   image: string | null;
@@ -142,7 +140,7 @@ export async function getStoryCards(runDate: string): Promise<StoryCard[]> {
     JOIN analyses a ON a.story_id = st.id
     WHERE st.run_date = ${runDate}`;
   const media = await sql`
-    SELECT st.id, s.name, s.lean, ar.image_url FROM stories st
+    SELECT st.id, s.name, ar.image_url FROM stories st
     JOIN story_articles sa ON sa.story_id = st.id
     JOIN articles ar ON ar.id = sa.article_id
     JOIN sources s ON s.id = ar.source_id
@@ -165,7 +163,6 @@ export async function getStoryCards(runDate: string): Promise<StoryCard[]> {
         blindspot: e.blindspot as Blindspot,
         hasUpdate: Boolean(e.update),
         image: (m.find((r) => r.image_url)?.image_url as string | undefined) ?? null,
-        leans: m.map((r) => r.lean as string),
         sourceNames: m.map((r) => r.name as string),
       };
     });
@@ -180,7 +177,7 @@ export const getStory = cache(async (id: number): Promise<StoryDetail | null> =>
   const by = Object.fromEntries(analyses.map((r) => [r.kind, r.data]));
   if (!by.summary || !by.comparison || !by.blindspot) return null;
   const articles = await sql`
-    SELECT s.slug, s.name, s.owner, s.lean, a.url, a.title, a.image_url
+    SELECT s.slug, s.name, s.owner, a.url, a.title, a.image_url
     FROM story_articles sa
     JOIN articles a ON a.id = sa.article_id
     JOIN sources s ON s.id = a.source_id
@@ -197,7 +194,6 @@ export const getStory = cache(async (id: number): Promise<StoryDetail | null> =>
       slug: r.slug,
       name: r.name,
       owner: r.owner,
-      lean: r.lean,
       url: r.url,
       title: r.title,
       image: r.image_url,

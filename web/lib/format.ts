@@ -38,18 +38,3 @@ export const LEAN_LABELS: Record<string, string> = {
   dreapta: "Dreapta",
   necunoscut: "Neîncadrată",
 };
-
-export type LeanGroup = "left" | "center" | "right" | "unknown";
-
-export function leanGroup(lean: string): LeanGroup {
-  if (lean === "stanga" || lean === "centru-stanga") return "left";
-  if (lean === "centru") return "center";
-  if (lean === "dreapta" || lean === "centru-dreapta") return "right";
-  return "unknown";
-}
-
-export function leanCounts(leans: string[]) {
-  const counts: Record<LeanGroup, number> = { left: 0, center: 0, right: 0, unknown: 0 };
-  for (const lean of leans) counts[leanGroup(lean)] += 1;
-  return counts;
-}

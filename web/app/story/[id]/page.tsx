@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BiasBar from "@/components/BiasBar";
 import ExtLink from "@/components/ExtLink";
 import { Alert, Arrow, Check, Eye, Split } from "@/components/Icons";
 import OwnerBar from "@/components/OwnerBar";
 import SectionNav from "@/components/SectionNav";
 import StoryImage from "@/components/StoryImage";
 import { getStory, mayExistStory } from "@/lib/data";
-import { CATEGORY_LABELS, LEAN_LABELS, SEVERITY_LABELS, formatDate, shortQuote } from "@/lib/format";
+import { CATEGORY_LABELS, SEVERITY_LABELS, formatDate, shortQuote } from "@/lib/format";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -106,9 +105,6 @@ export default async function StoryPage({ params }: PageProps<"/story/[id]">) {
             <strong className="text-foreground">{story.blindspot.owners}</strong> proprietari diferiți
           </p>
         </div>
-        <div className="mt-4">
-          <BiasBar leans={story.articles.map((a) => a.lean)} size="lg" legend />
-        </div>
         <div className="mt-5 max-w-sm">
           <OwnerBar owners={story.blindspot.owners} total={story.blindspot.total_owners} />
           <p className="mt-1.5 text-xs text-muted">
@@ -164,7 +160,6 @@ export default async function StoryPage({ params }: PageProps<"/story/[id]">) {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <p className="text-xs font-semibold uppercase tracking-wide text-muted">
                     {a.name}
-                    {a.lean !== "necunoscut" && ` · ${LEAN_LABELS[a.lean]}`}
                   </p>
                   <p className="mt-1 line-clamp-3 text-sm font-medium leading-snug">{a.title}</p>
                   <ExtLink href={a.url} className="mt-auto inline-flex items-center gap-1 pt-2 text-xs font-medium text-accent hover:underline">
