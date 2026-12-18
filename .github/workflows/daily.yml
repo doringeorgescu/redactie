@@ -2,7 +2,11 @@ name: redactia-zilnica
 
 on:
   schedule:
+    # GitHub întârzie sau sare uneori rulările programate (pe 17 dec a pornit cu ~6,5 ore întârziere).
+    # Cele trei ore sunt rezerve una pentru alta: scriptul sare peste zilele deja făcute.
     - cron: "30 4 * * *"   # UTC: 06:30 iarna, 07:30 vara, ora României
+    - cron: "17 7 * * *"
+    - cron: "43 10 * * *"
   workflow_dispatch:
 
 permissions:
@@ -34,3 +38,6 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python scripts/run_daily.py
+        env:
+          # Rularea pornită manual refă ziua chiar dacă există deja un digest.
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}

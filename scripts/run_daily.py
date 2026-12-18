@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import os
 
 from google.adk.sessions import DatabaseSessionService
 from google.genai import errors
@@ -73,7 +74,16 @@ def delete_old_sessions() -> None:
         )
 
 
+def already_done() -> bool:
+    with db.connect() as conn:
+        return conn.execute("SELECT 1 FROM digests WHERE run_date = %s", (clustering.today(),)).fetchone() is not None
+
+
 async def run() -> str:
+    # Rularea programată are rezerve în workflow: dacă ziua e gata, nu plătim a doua oară.
+    if already_done() and not os.environ.get("FORCE"):
+        log.info("Digestul de azi există deja; nu rulez din nou (FORCE=1 pentru a forța).")
+        return "skipped_done"
     spent = costs.month_cost_usd()
     if spent >= settings.monthly_budget_usd():
         log.warning("Buget atins: %.2f USD luna aceasta (limita %.2f). Nu rulez.",
