@@ -9,7 +9,7 @@ Site: **https://redactie-ten.vercel.app**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg" />
-  <img src="docs/architecture-light.svg" alt="Cum ajunge o știre pe site: surse RSS, colector, grupare, echipa de agenți ADK, verificarea citatelor, Neon Postgres, site Next.js" width="100%" />
+  <img src="docs/architecture-light.svg" alt="How a news story reaches the site: RSS sources, collector, story grouping, ADK agent team, quote check, Neon Postgres, Next.js site" width="100%" />
 </picture>
 
 ## Cum funcționează
